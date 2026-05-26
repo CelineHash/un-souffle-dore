@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>La méthode R.E.S.P.I.R.E — Un Souffle Doré</title>
+<link rel="stylesheet" href="styles.css" />
+<style>
+  .pg-header { padding: 100px 0 80px; border-bottom: 1px solid var(--hairline); }
+  .pg-header-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: end; }
+  .pg-header .meta { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+  .pg-header h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 5.2vw, 82px); line-height: 1.05; letter-spacing: -0.018em; }
+  .pg-header h1 .line1 { white-space: nowrap; }
+  .pg-header h1 em { font-style: italic; color: var(--rose-gold); font-weight: 300; }
+  .pg-header p { font-size: 18px; line-height: 1.6; color: var(--ink-soft); max-width: 440px; }
+  .pg-header .word-mark { margin-top: 32px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.24em; color: var(--ink-faint); text-transform: uppercase; display: flex; gap: 14px; flex-wrap: wrap; }
+  .pg-header .word-mark span:nth-child(odd) { color: var(--rose-gold); }
+
+  .intro { padding: 100px 0; background: var(--cream-deep); }
+  .intro-grid { display: grid; grid-template-columns: 0.8fr 1fr; gap: 100px; }
+  .intro h2 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(32px, 3.4vw, 48px); line-height: 1.15; color: var(--ink); }
+  .intro p { font-size: 17px; line-height: 1.7; color: var(--ink-soft); margin-bottom: 20px; }
+  .intro p strong { color: var(--ink); font-weight: 500; }
+  .intro .dropcap::first-letter { font-family: var(--serif); font-size: 96px; line-height: 0.85; float: left; color: var(--rose-gold); padding: 12px 14px 0 0; font-weight: 300; }
+
+  .steps { padding: 120px 0 60px; }
+  .step-block { display: grid; grid-template-columns: 380px 1fr; gap: 80px; padding: 100px 0; border-bottom: 1px solid var(--hairline); align-items: start; }
+  .step-block:first-child { padding-top: 0; }
+  .step-block:last-child { border-bottom: 0; }
+  .step-mark { position: sticky; top: 100px; }
+  .step-mark .letter { font-family: var(--serif); font-weight: 300; font-size: clamp(140px, 16vw, 240px); line-height: 0.85; color: var(--rose-gold); letter-spacing: -0.04em; }
+  .step-block:nth-child(even) .step-mark .letter { color: var(--honey); }
+  .step-mark .index { font-family: var(--mono); font-size: 12px; color: var(--ink-faint); letter-spacing: 0.22em; margin-bottom: 18px; display: block; }
+  .step-mark .word { font-family: var(--serif); font-style: italic; font-size: 32px; color: var(--ink); margin-top: 18px; }
+  .step-body h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3vw, 40px); line-height: 1.15; color: var(--ink); margin-bottom: 28px; letter-spacing: -0.005em; }
+  .step-body h3 em { font-style: italic; color: var(--rose-gold); }
+  .step-body p { font-size: 17px; line-height: 1.7; color: var(--ink-soft); margin-bottom: 18px; }
+  .step-checks { margin-top: 36px; background: var(--cream-deep); border-left: 1px solid var(--rose-gold); padding: 28px 32px; border-radius: 0 4px 4px 0; }
+  .step-checks .lbl { font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; color: var(--rose-gold); text-transform: uppercase; margin-bottom: 18px; }
+  .step-checks ul { list-style: none; display: grid; gap: 14px; }
+  .step-checks li { display: grid; grid-template-columns: 18px 1fr; gap: 14px; font-size: 15px; color: var(--ink); line-height: 1.55; }
+  .step-checks li::before { content: ""; display: block; width: 14px; height: 14px; border: 1px solid var(--rose-gold); border-radius: 2px; margin-top: 4px; }
+  .step-tool { margin-top: 36px; display: flex; gap: 18px; align-items: center; font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; color: var(--ink-faint); text-transform: uppercase; flex-wrap: wrap; }
+  .step-tool .tag.gold { font-size: 10px; }
+
+  .timeline { background: var(--ink); color: var(--cream); padding: 140px 0; margin-top: 80px; }
+  .timeline .head { text-align: center; max-width: 720px; margin: 0 auto 80px; }
+  .timeline .head .eyebrow { color: var(--blush); }
+  .timeline .head h2 { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: clamp(36px, 4vw, 56px); margin-top: 24px; line-height: 1.1; }
+  .timeline .head h2 em { color: var(--blush); }
+  .tl-grid { display: grid; grid-template-columns: repeat(7, 1fr); position: relative; padding-top: 60px; }
+  .tl-grid::before { content: ""; position: absolute; top: 100px; left: 6%; right: 6%; height: 1px; background: linear-gradient(to right, transparent 0%, var(--blush) 10%, var(--rose-gold) 50%, var(--blush) 90%, transparent 100%); }
+  .tl-item { text-align: center; position: relative; padding: 0 8px; }
+  .tl-item .dot-big { width: 18px; height: 18px; border-radius: 50%; background: var(--blush); margin: 88px auto 24px; box-shadow: none; position: relative; z-index: 1; }
+  .tl-item .day { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; color: var(--blush); margin-bottom: 14px; }
+  .tl-item .label { font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--cream); }
+  .tl-item.first .dot-big { background: var(--rose-gold); }
+  .tl-item.last .dot-big { background: var(--honey); }
+
+  .closing { padding: 140px 0; text-align: center; }
+  .closing h2 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(36px, 4.4vw, 64px); line-height: 1.1; color: var(--ink); max-width: 820px; margin: 0 auto 40px; letter-spacing: -0.01em; }
+  .closing h2 em { color: var(--rose-gold); font-style: italic; }
+  .closing .row { display: inline-flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+
+  @media (max-width: 960px) {
+    .pg-header-grid, .intro-grid { grid-template-columns: 1fr; gap: 40px; }
+    .step-block { grid-template-columns: 1fr; gap: 40px; }
+    .step-mark { position: static; }
+    .step-mark .letter { font-size: 120px; }
+    .tl-grid { grid-template-columns: repeat(2, 1fr); gap: 48px; }
+    .tl-grid::before { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" data-screen-label="Header / Nav">
+  <div class="nav-row">
+    <a class="brand" href="index.html"><img class="ornament" src="assets/logo.png" alt="" /><span>Un Souffle Doré<small>Espace pour aidantes</small></span></a>
+    <nav class="nav-links">
+      <a href="index.html">Accueil</a>
+      <a href="methode.html" class="active">La méthode R.E.S.P.I.R.E</a>
+      <a href="cercle.html">Le Cercle Doré</a>
+      <a href="blog.html">Le journal</a>
+      <a href="apropos.html">À propos</a>
+      <a href="cercle.html" class="btn btn-primary" style="padding:11px 18px;font-size:13px">Rejoindre le Cercle</a>
+    </nav>
+  </div>
+</header>
+
+<main data-screen-label="La méthode R.E.S.P.I.R.E">
+
+<section class="pg-header">
+  <div class="wrap">
+    <div class="pg-header-grid">
+      <div>
+        <div class="meta">
+          <span class="gold-rule"></span>
+          <span class="eyebrow">La méthode</span>
+        </div>
+        <h1><span class="line1">R.E.S.P.I.R.E.</span><br /><em>— en 7 temps.</em></h1>
+        <div class="word-mark">
+          <span>Recenser</span><span>·</span>
+          <span>Externaliser</span><span>·</span>
+          <span>Structurer</span><span>·</span>
+          <span>Prioriser</span><span>·</span>
+          <span>Informer</span><span>·</span>
+          <span>Réguler</span><span>·</span>
+          <span>Évoluer</span>
+        </div>
+      </div>
+      <div>
+        <p>
+          Une méthode pour reprendre la main sur ce qui te submerge.
+          Pas un mantra. Pas une routine bien-être. Un protocole, conçu
+          avec des aidantes, testé dans la vraie vie — entre deux réunions
+          et trois rendez-vous médicaux.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="wrap">
+    <div class="intro-grid">
+      <h2>« Respirer, c'est<br />d'abord savoir<br />ce qu'on porte. »</h2>
+      <div>
+        <p class="dropcap">
+          La plupart d'entre nous a appris à <strong>tenir</strong>. Tenir
+          la maison, tenir les enfants, tenir le travail, tenir le moral des
+          autres. On a très peu appris à <em>poser</em>. À nommer la charge,
+          à la cartographier, à la rendre négociable.
+        </p>
+        <p>
+          R.E.S.P.I.R.E n'est pas un programme de plus. C'est l'inverse&nbsp;:
+          c'est l'autorisation, technique et concrète, d'arrêter de tout porter
+          dans ta tête. Une lettre après l'autre, tu sors le chaos, tu lui donnes
+          une forme, et tu retrouves un peu d'air.
+        </p>
+        <p>
+          Les sept étapes se vivent dans l'ordre la première fois. Ensuite,
+          elles deviennent des réflexes — des endroits où revenir quand quelque
+          chose se gripe.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="wrap">
+
+    <article class="step-block">
+      <div class="step-mark">
+        <span class="index">Étape 01 · sur 07</span>
+        <div class="letter">R</div>
+        <div class="word">Recenser</div>
+      </div>
+      <div class="step-body">
+        <h3>Faire l'inventaire <em>de tout ce que tu portes.</em></h3>
+        <p>On ne peut pas alléger une charge qu'on n'a jamais regardée en face. La première étape consiste à poser, sans filtre, la liste des acteurs, des rendez-vous, des décisions en cours, des démarches en attente.</p>
+        <p>C'est inconfortable. Souvent, on découvre la taille réelle de la montagne. Mais c'est aussi le premier moment où on respire — parce qu'enfin, la liste est <em>dehors.</em></p>
+        <div class="step-checks">
+          <div class="lbl">Ce que tu auras à la fin</div>
+          <ul>
+            <li>Une cartographie des acteurs (famille, médecins, intervenants).</li>
+            <li>Un agenda consolidé des rendez-vous récurrents et ponctuels.</li>
+            <li>Une liste des décisions en suspens et de leur degré d'urgence.</li>
+          </ul>
+        </div>
+        <div class="step-tool">
+          <span class="tag gold">Outil offert</span>
+          <span>Trame « Mon inventaire d'aidante » — PDF imprimable</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="step-block">
+      <div class="step-mark">
+        <span class="index">Étape 02 · sur 07</span>
+        <div class="letter">E</div>
+        <div class="word">Externaliser</div>
+      </div>
+      <div class="step-body">
+        <h3>Sortir le chaos <em>de ta tête.</em></h3>
+        <p>La charge mentale est silencieuse — c'est ce qui la rend si lourde. Externaliser, c'est la rendre visible. Le papier, l'application, le tableau partagé&nbsp;: peu importe le support, tant que ce n'est plus uniquement <em>toi</em>.</p>
+        <p>On apprend ici à séparer ce qui doit rester chez toi de ce qui peut (et doit) circuler.</p>
+        <div class="step-checks">
+          <div class="lbl">Ce que tu auras à la fin</div>
+          <ul>
+            <li>Un système d'externalisation cohérent — pas un de plus.</li>
+            <li>Des règles claires sur ce qui sort de ta tête, et où.</li>
+            <li>Une routine de mise à jour hebdomadaire, courte.</li>
+          </ul>
+        </div>
+        <div class="step-tool">
+          <span class="tag gold">Outil offert</span>
+          <span>Comparatif des outils — papier, Notion, Trello, sans techno</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="step-block">
+      <div class="step-mark">
+        <span class="index">Étape 03 · sur 07</span>
+        <div class="letter">S</div>
+        <div class="word">Structurer</div>
+      </div>
+      <div class="step-body">
+        <h3>Créer le <em>document central</em> qui change tout.</h3>
+        <p>Le document central, c'est la pièce qui désamorce 80&nbsp;% des conflits familiaux et des oublis administratifs. Une seule source de vérité, tenue par toi, accessible aux bonnes personnes — et seulement à elles.</p>
+        <p>On y trouve&nbsp;: la santé, les finances, les contacts, les volontés, les codes. Ce que tu détiens aujourd'hui sans même t'en rendre compte.</p>
+        <div class="step-checks">
+          <div class="lbl">Ce que tu auras à la fin</div>
+          <ul>
+            <li>La trame du document central, prête à remplir.</li>
+            <li>Les règles d'accès (qui voit quoi).</li>
+            <li>Le rituel de mise à jour mensuel, 20 minutes maximum.</li>
+          </ul>
+        </div>
+        <div class="step-tool">
+          <span class="tag gold">Outil offert</span>
+          <span>Modèle « Document central » — version courte, version complète</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="step-block">
+      <div class="step-mark">
+        <span class="index">Étape 04 · sur 07</span>
+        <div class="letter">P</div>
+        <div class="word">Prioriser</div>
+      </div>
+      <div class="step-body">
+        <h3>Distinguer les décisions <em>qui ne peuvent plus attendre.</em></h3>
+        <p>Tout n'a pas la même urgence. Tout n'a pas le même poids. On apprend à classer les décisions en trois cercles — vital, important, à surveiller — et à se libérer du reste, qui peut attendre la semaine prochaine sans drame.</p>
+        <div class="step-checks">
+          <div class="lbl">Ce que tu auras à la fin</div>
+          <ul>
+            <li>Une matrice de priorisation adaptée à la charge d'aidance.</li>
+            <li>Les trois prochaines décisions critiques, datées.</li>
+            <li>La permission, enfin, de ne pas tout résoudre cette semaine.</li>
+          </ul>
+        </div>
+        <div class="step-tool">
+          <span class="tag gold">Outil offert</span>
+          <span>Matrice « Vital / Important / À surveiller »</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="step-block">
+      <div class="step-mark">
+        <span class="index">Étape 05 · sur 07</span>
+        <div class="letter">I</div>
+        <div class="word">Informer</div>
+      </div>
+      <div class="step-body">
+        <h3>Clarifier <em>qui fait quoi</em> — pour de vrai.</h3>
+        <p>La famille, l'employeur, le médecin traitant, l'auxiliaire de vie&nbsp;: chacun a un rôle, et personne ne devine. Informer, c'est l'étape où on cesse de réparer les oublis des autres en silence.</p>
+        <p>On rédige les bons messages, on a les bonnes conversations, on pose les bonnes limites — avec une douceur qui ne fragilise pas l'autorité.</p>
+        <div class="step-checks">
+          <div class="lbl">Ce que tu auras à la fin</div>
+          <ul>
+            <li>Une cartographie « qui fait quoi » signée par les concernés.</li>
+            <li>Trois scripts de conversation — frère/sœur, employeur, médecin.</li>
+            <li>Un mail de cadrage prêt à envoyer pour ton entreprise.</li>
+          </ul>
+        </div>
+        <div class="step-tool">
+          <span class="tag gold">Outil offert</span>
+          <span>Scripts &amp; modèles de mail — versions douces, fermes, médiation</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="step-block">
+      <div class="step-mark">
+        <span class="index">Étape 06 · sur 07</span>
+        <div class="letter">R</div>
+        <div class="word">Réguler</div>
+      </div>
+      <div class="step-body">
+        <h3>Poser les <em>règles de fonctionnement</em> de ta nouvelle vie.</h3>
+        <p>Sans règles, tout retombe sur toi par défaut. On formalise les créneaux où tu es disponible et ceux où tu ne l'es plus. On définit les canaux (mail, SMS, appel d'urgence). On instaure le rituel hebdomadaire de coordination.</p>
+        <div class="step-checks">
+          <div class="lbl">Ce que tu auras à la fin</div>
+          <ul>
+            <li>Tes règles de disponibilité, écrites et partagées.</li>
+            <li>Un point famille hebdomadaire de 20 minutes — pas plus.</li>
+            <li>Des canaux clairs pour l'urgent et le non-urgent.</li>
+          </ul>
+        </div>
+        <div class="step-tool">
+          <span class="tag gold">Outil offert</span>
+          <span>Charte « Mes règles d'aidante » — modèle imprimable</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="step-block">
+      <div class="step-mark">
+        <span class="index">Étape 07 · sur 07</span>
+        <div class="letter">E</div>
+        <div class="word">Évoluer</div>
+      </div>
+      <div class="step-body">
+        <h3>Construire ton <em>plan à 90 jours.</em></h3>
+        <p>L'aidance évolue&nbsp;: l'état de ton proche change, ta charge change, tes besoins changent. La dernière étape installe un rendez-vous trimestriel avec toi-même — pour réajuster sans recommencer à zéro.</p>
+        <p>C'est aussi le moment où l'on regarde plus loin&nbsp;: et toi, dans trois mois, qu'est-ce qui t'aurait fait du bien&nbsp;?</p>
+        <div class="step-checks">
+          <div class="lbl">Ce que tu auras à la fin</div>
+          <ul>
+            <li>Un plan à 90 jours, simple, doux, ajustable.</li>
+            <li>Trois indicateurs personnels pour mesurer ton souffle.</li>
+            <li>Un rendez-vous trimestriel posé dans ton agenda.</li>
+          </ul>
+        </div>
+        <div class="step-tool">
+          <span class="tag gold">Outil offert</span>
+          <span>Trame « Mon plan à 90 jours » — version PDF + Notion</span>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="timeline" data-screen-label="Frise des 7 étapes">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Vue d'ensemble</span>
+      <h2>Sept étapes, <em>un souffle plus long.</em></h2>
+    </div>
+    <div class="tl-grid">
+      <div class="tl-item first"><div class="dot-big"></div><div class="day">Jour 1</div><div class="label">Recenser</div></div>
+      <div class="tl-item"><div class="dot-big"></div><div class="day">Jour 3</div><div class="label">Externaliser</div></div>
+      <div class="tl-item"><div class="dot-big"></div><div class="day">Jour 7</div><div class="label">Structurer</div></div>
+      <div class="tl-item"><div class="dot-big"></div><div class="day">Jour 14</div><div class="label">Prioriser</div></div>
+      <div class="tl-item"><div class="dot-big"></div><div class="day">Jour 21</div><div class="label">Informer</div></div>
+      <div class="tl-item"><div class="dot-big"></div><div class="day">Jour 30</div><div class="label">Réguler</div></div>
+      <div class="tl-item last"><div class="dot-big"></div><div class="day">Jour 60</div><div class="label">Évoluer</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap-narrow">
+    <h2>La méthode est libre.<br /><em>Le Cercle te tient la main pendant que tu la traverses.</em></h2>
+    <div class="row">
+      <a class="btn btn-primary" href="cercle.html">Rejoindre Le Cercle Doré <span class="arrow"></span></a>
+      <a class="btn btn-soft" href="blog.html">Lire les premières lettres</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="color:var(--cream);margin-bottom:20px">
+          <img class="ornament" src="assets/logo.png" alt="" />
+          <span style="color:var(--cream)">Un Souffle Doré<small style="color:rgba(250,246,238,0.45)">Espace pour aidantes</small></span>
+        </div>
+        <p class="footer-tag">« Tu n'es plus seule. Et tu as une méthode. »</p>
+      </div>
+      <div>
+        <h4>Naviguer</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="methode.html">La méthode R.E.S.P.I.R.E</a></li>
+          <li><a href="cercle.html">Le Cercle Doré</a></li>
+          <li><a href="blog.html">Le journal</a></li>
+          <li><a href="apropos.html">À propos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Ressources</h4>
+        <ul>
+          <li><a href="blog.html">Comprendre mes droits</a></li>
+          <li><a href="blog.html">Organiser le quotidien</a></li>
+          <li><a href="blog.html">Prendre soin de moi</a></li>
+          <li><a href="blog.html">Outils &amp; ressources</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Rester en lien</h4>
+        <ul>
+          <li><a href="#">Les Tribulations Dorées</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="mailto:bonjour@unsouffledore.fr">bonjour@unsouffledore.fr</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Un Souffle Doré · Tous droits réservés</div>
+      <div>Mentions légales · CGU · Politique de confidentialité</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

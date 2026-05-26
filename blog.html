@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Le journal — Les Tribulations Dorées</title>
+<link rel="stylesheet" href="styles.css" />
+<style>
+  .b-mast { padding: 80px 0 60px; border-bottom: 1px solid var(--hairline); }
+  .b-mast-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 80px; align-items: end; }
+  .b-mast .meta { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+  .b-mast h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(56px, 8vw, 132px); line-height: 0.92; letter-spacing: -0.02em; }
+  .b-mast h1 em { font-style: italic; color: var(--rose-gold); font-weight: 300; }
+  .b-mast .issue { font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; color: var(--ink-faint); text-transform: uppercase; display: flex; gap: 18px; margin-top: 26px; }
+  .b-mast .issue span { color: var(--ink); }
+  .b-mast p { color: var(--ink-soft); font-size: 18px; line-height: 1.6; max-width: 440px; }
+
+  /* category nav */
+  .cats {
+    padding: 28px 0;
+    border-bottom: 1px solid var(--hairline);
+    background: var(--cream);
+    position: sticky; top: 73px; z-index: 40;
+  }
+  .cats-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .cat-chip {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--ink-soft);
+    padding: 10px 16px;
+    border: 1px solid var(--hairline); border-radius: 999px;
+    background: transparent; cursor: pointer;
+    transition: all .2s ease;
+  }
+  .cat-chip:hover { border-color: var(--rose-gold); color: var(--rose-gold); }
+  .cat-chip.active { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  .cats-row .sep { color: var(--ink-faint); font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; }
+
+  /* featured */
+  .b-feat { padding: 80px 0 60px; }
+  .b-feat-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 60px; align-items: end; }
+  .b-feat .photo { height: 580px; border-radius: 2px; }
+  .b-feat .cat-tag { font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; color: var(--rose-gold); text-transform: uppercase; margin-bottom: 24px; }
+  .b-feat h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 5vw, 72px); line-height: 1.0; letter-spacing: -0.012em; margin-bottom: 24px; }
+  .b-feat h2 em { font-style: italic; color: var(--rose-gold); font-weight: 300; }
+  .b-feat p { color: var(--ink-soft); font-size: 18px; line-height: 1.6; margin-bottom: 32px; }
+  .b-feat .author { display: flex; align-items: center; gap: 14px; padding-top: 28px; border-top: 1px solid var(--hairline); }
+  .b-feat .author .av { width: 44px; height: 44px; border-radius: 50%; background: repeating-linear-gradient(135deg, var(--blush-soft) 0 8px, var(--blush) 8px 16px); }
+  .b-feat .author .who { font-size: 14px; color: var(--ink); font-weight: 500; }
+  .b-feat .author .who small { display: block; font-weight: 400; color: var(--ink-soft); margin-top: 2px; font-family: var(--mono); letter-spacing: 0.1em; text-transform: uppercase; font-size: 11px; }
+
+  /* article grid */
+  .arts { padding: 80px 0; border-top: 1px solid var(--hairline); }
+  .arts-head { display: flex; align-items: end; justify-content: space-between; margin-bottom: 60px; flex-wrap: wrap; gap: 24px; }
+  .arts-head h2 { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: clamp(32px, 4vw, 52px); line-height: 1.05; letter-spacing: -0.01em; }
+  .arts-head .count { font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em; color: var(--ink-faint); text-transform: uppercase; }
+
+  .art-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 40px; }
+  .art { display: flex; flex-direction: column; cursor: pointer; }
+  .art .photo { height: 280px; border-radius: 1px; margin-bottom: 24px; transition: transform .3s ease; }
+  .art:hover .photo { transform: translateY(-4px); }
+  .art .cat { font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; color: var(--rose-gold); text-transform: uppercase; margin-bottom: 14px; }
+  .art h3 { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.2; color: var(--ink); margin-bottom: 12px; letter-spacing: -0.005em; }
+  .art p { color: var(--ink-soft); font-size: 15px; line-height: 1.55; margin-bottom: 18px; }
+  .art .meta { margin-top: auto; font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--ink-faint); text-transform: uppercase; padding-top: 14px; border-top: 1px solid var(--hairline); display: flex; justify-content: space-between; }
+
+  /* editorial pull section between articles */
+  .editorial-strip {
+    grid-column: 1 / -1;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 72px 64px;
+    border-radius: 2px;
+    display: grid;
+    grid-template-columns: 0.7fr 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .editorial-strip::before {
+    content: ""; position: absolute; top: -150px; right: -150px;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, var(--blush) 0%, var(--rose-gold) 60%, transparent 75%);
+    opacity: 0.6;
+  }
+  .editorial-strip .head { font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; color: var(--blush); text-transform: uppercase; margin-bottom: 20px; position: relative; }
+  .editorial-strip h3 { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 40px; line-height: 1.1; color: var(--cream); position: relative; }
+  .editorial-strip h3 em { color: var(--blush); }
+  .editorial-strip p { color: rgba(250,246,238,0.78); font-size: 16px; line-height: 1.6; max-width: 460px; margin-bottom: 24px; position: relative; }
+  .editorial-strip .btn-primary { background: var(--blush); color: var(--ink); }
+  .editorial-strip .btn-primary:hover { background: var(--blush-soft); }
+
+  /* by category - tonal block */
+  .by-cat { padding: 140px 0 60px; background: var(--cream-deep); margin-top: 60px; }
+  .by-cat-head { margin-bottom: 60px; max-width: 720px; }
+  .by-cat-head .meta { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+  .by-cat-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 5vw, 64px); line-height: 1.05; letter-spacing: -0.012em; }
+  .by-cat-head h2 em { font-style: italic; color: var(--rose-gold); font-weight: 300; }
+  .by-cat-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+  .cat-card { background: var(--cream); border: 1px solid var(--hairline); border-radius: 2px; padding: 32px 24px; cursor: pointer; transition: transform .25s ease, background .25s ease; }
+  .cat-card:hover { transform: translateY(-4px); background: var(--tonal); }
+  .cat-card .icon-num { font-family: var(--serif); font-size: 56px; line-height: 1; color: var(--rose-gold); font-weight: 300; margin-bottom: 24px; }
+  .cat-card:nth-child(even) .icon-num { color: var(--honey); }
+  .cat-card h4 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 22px; line-height: 1.2; color: var(--ink); margin-bottom: 8px; }
+  .cat-card p { font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; color: var(--ink-faint); text-transform: uppercase; }
+
+  /* newsletter block */
+  .b-news { padding: 140px 0; }
+  .b-news-inner {
+    background: var(--tonal);
+    border-radius: 2px;
+    padding: 72px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .b-news-inner::before {
+    content: ""; position: absolute; bottom: -120px; left: -100px;
+    width: 320px; height: 320px; border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, var(--blush) 0%, var(--rose-gold) 70%);
+    opacity: 0.3;
+  }
+  .b-news-inner::after {
+    content: ""; position: absolute; top: -100px; right: -80px;
+    width: 280px; height: 280px; border-radius: 50%;
+    background: radial-gradient(circle at 60% 40%, var(--honey) 0%, transparent 70%);
+    opacity: 0.4;
+  }
+  .b-news h2 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.1; color: var(--ink); position: relative; }
+  .b-news p { color: var(--ink-soft); font-size: 17px; line-height: 1.6; margin: 20px auto 32px; max-width: 540px; position: relative; }
+  .b-news-form { max-width: 540px; margin: 0 auto; position: relative; }
+  .b-news-form .input-row { display: flex; background: var(--cream); border-radius: 999px; padding: 6px 6px 6px 24px; border: 1px solid var(--hairline); align-items: center; }
+  .b-news-form input { flex: 1; border: 0; background: transparent; padding: 16px 0; font-family: var(--sans); font-size: 15px; color: var(--ink); outline: none; }
+  .b-news-form input::placeholder { color: var(--ink-faint); }
+
+  @media (max-width: 1100px) {
+    .b-mast-grid, .b-feat-grid { grid-template-columns: 1fr; gap: 40px; }
+    .art-grid { grid-template-columns: 1fr 1fr; }
+    .editorial-strip { grid-template-columns: 1fr; padding: 48px 32px; }
+    .by-cat-grid { grid-template-columns: 1fr 1fr; }
+    .b-feat .photo { height: 360px; }
+  }
+  @media (max-width: 640px) {
+    .art-grid { grid-template-columns: 1fr; }
+    .b-news-inner { padding: 48px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" data-screen-label="Header / Nav">
+  <div class="nav-row">
+    <a class="brand" href="index.html"><img class="ornament" src="assets/logo.png" alt="" /><span>Un Souffle Doré<small>Espace pour aidantes</small></span></a>
+    <nav class="nav-links">
+      <a href="index.html">Accueil</a>
+      <a href="methode.html">La méthode R.E.S.P.I.R.E</a>
+      <a href="cercle.html">Le Cercle Doré</a>
+      <a href="blog.html" class="active">Le journal</a>
+      <a href="apropos.html">À propos</a>
+      <a href="cercle.html" class="btn btn-primary" style="padding:11px 18px;font-size:13px">Rejoindre le Cercle</a>
+    </nav>
+  </div>
+</header>
+
+<main data-screen-label="Le journal — Les Tribulations Dorées">
+
+<section class="b-mast">
+  <div class="wrap">
+    <div class="b-mast-grid">
+      <div>
+        <div class="meta">
+          <span class="gold-rule"></span>
+          <span class="eyebrow">Le journal</span>
+        </div>
+        <h1>Les Tribulations<br /><em>Dorées.</em></h1>
+        <div class="issue">
+          <span>N° 12</span>
+          <span style="color:var(--ink-faint)">·</span>
+          <span>Printemps 2026</span>
+          <span style="color:var(--ink-faint)">·</span>
+          <span>54 articles publiés</span>
+        </div>
+      </div>
+      <div>
+        <p>
+          Lectures longues, outils pratiques, témoignages discrets.
+          Le journal des aidantes salariées — écrit, relu et soigné par
+          des femmes qui savent de quoi elles parlent.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="cats" aria-label="Catégories">
+  <div class="wrap">
+    <div class="cats-row">
+      <span class="sep">Filtrer&nbsp;:</span>
+      <button class="cat-chip active">Tout</button>
+      <button class="cat-chip">Comprendre mes droits</button>
+      <button class="cat-chip">Organiser le quotidien</button>
+      <button class="cat-chip">Prendre soin de moi</button>
+      <button class="cat-chip">Outils &amp; ressources</button>
+      <button class="cat-chip">Témoignages</button>
+    </div>
+  </div>
+</nav>
+
+<section class="b-feat" data-screen-label="Article à la une">
+  <div class="wrap">
+    <div class="b-feat-grid">
+      <div class="photo" data-label="Portrait éditorial — femme assise, fenêtre, lumière dorée de fin d'après-midi"></div>
+      <div>
+        <div class="cat-tag">À la une · Prendre soin de moi</div>
+        <h2>« Je n'ai plus le temps de respirer »<br /><em>— et si c'était par là<br />qu'il fallait commencer&nbsp;?</em></h2>
+        <p>
+          Une lecture longue sur la fatigue qui ne ressemble à aucune autre&nbsp;:
+          celle de l'aidante. Pourquoi le repos ne suffit jamais. Et ce qui,
+          vraiment, restaure — sans injonction au bien-être ni promesse de
+          retraite spirituelle.
+        </p>
+        <a class="btn btn-ghost" href="#">Lire l'article <span class="arrow"></span></a>
+        <div class="author" style="margin-top:36px">
+          <div class="av"></div>
+          <div class="who">Laure Donadieu<small>Rédactrice en chef · Lecture · 8 min</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="arts" data-screen-label="Tous les articles">
+  <div class="wrap">
+    <div class="arts-head">
+      <h2>Les dernières <em>lettres.</em></h2>
+      <div class="count">54 articles &nbsp;·&nbsp; Mis à jour le 12 mai 2026</div>
+    </div>
+
+    <div class="art-grid">
+      <article class="art">
+        <div class="photo warm" data-label="Mains tenant un formulaire administratif"></div>
+        <div class="cat">Comprendre mes droits</div>
+        <h3>Le congé proche aidant, dépoussiéré&nbsp;: ce que ton employeur ne te dira pas.</h3>
+        <p>Un guide tactique, sans jargon. Avec les modèles de mail prêts à envoyer dans le Cercle.</p>
+        <div class="meta"><span>6 min &nbsp;·&nbsp; Par Camille R.</span><span>12 mai</span></div>
+      </article>
+
+      <article class="art">
+        <div class="photo" data-label="Bureau, agenda ouvert, tasse fumante, lumière de bureau"></div>
+        <div class="cat">Organiser le quotidien</div>
+        <h3>Le document central&nbsp;: la pièce qui change tout dans une famille d'aidants.</h3>
+        <p>Comment monter — en une soirée — la trame partagée qui désamorce les conflits familiaux.</p>
+        <div class="meta"><span>5 min &nbsp;·&nbsp; Par Sophie M.</span><span>8 mai</span></div>
+      </article>
+
+      <article class="art">
+        <div class="photo" data-label="Femme de dos, balcon, fin de journée"></div>
+        <div class="cat">Prendre soin de moi</div>
+        <h3>Vingt minutes à toi, par jour&nbsp;: la science derrière le « micro-souffle ».</h3>
+        <p>Pourquoi un quart d'heure d'air par jour change biologiquement la fatigue de l'aidante.</p>
+        <div class="meta"><span>7 min &nbsp;·&nbsp; Par Dr Anne L.</span><span>3 mai</span></div>
+      </article>
+
+      <article class="art">
+        <div class="photo warm" data-label="Carnet ouvert, stylo, post-it dorés"></div>
+        <div class="cat">Outils &amp; ressources</div>
+        <h3>Six applications testées pour coordonner sa famille — sans surcouche.</h3>
+        <p>Comparatif honnête. On dit aussi ce qui ne marche pas.</p>
+        <div class="meta"><span>9 min &nbsp;·&nbsp; Par L'équipe</span><span>28 avr.</span></div>
+      </article>
+
+      <article class="art">
+        <div class="photo" data-label="Portrait — femme en cuisine, lumière matinale"></div>
+        <div class="cat">Témoignages</div>
+        <h3>« J'ai pris un mi-temps pour ma mère. Personne, dans ma boîte, ne m'avait dit que c'était possible. »</h3>
+        <p>Le récit, en deux temps, d'une cadre de 49 ans qui a redessiné sa carrière sans la quitter.</p>
+        <div class="meta"><span>11 min &nbsp;·&nbsp; Par Inès P.</span><span>22 avr.</span></div>
+      </article>
+
+      <article class="art">
+        <div class="photo" data-label="Réunion en visio, plusieurs visages"></div>
+        <div class="cat">Organiser le quotidien</div>
+        <h3>Le point famille du dimanche&nbsp;: la réunion qui sauve ta semaine.</h3>
+        <p>Comment animer une réunion familiale de 20 minutes — sans qu'elle dégénère ou s'éternise.</p>
+        <div class="meta"><span>4 min &nbsp;·&nbsp; Par Marion T.</span><span>17 avr.</span></div>
+      </article>
+
+      <div class="editorial-strip">
+        <div>
+          <div class="head">— Dossier en cours</div>
+          <h3>Aidance &amp; entreprise&nbsp;: <em>la grande enquête.</em></h3>
+        </div>
+        <div>
+          <p>
+            Trois mois d'enquête, 412 témoignages recueillis, 18 DRH interrogés.
+            Ce que vivent les femmes aidantes au bureau — et ce qui pourrait
+            (vraiment) changer. Sortie le 15 juin.
+          </p>
+          <a class="btn btn-primary" href="#">Être prévenue de la sortie <span class="arrow"></span></a>
+        </div>
+      </div>
+
+      <article class="art">
+        <div class="photo warm" data-label="Mains posées sur un genou, intérieur chaud"></div>
+        <div class="cat">Prendre soin de moi</div>
+        <h3>« Je culpabilise tout le temps. » — Décoder ce que la culpabilité d'aidante essaie de te dire.</h3>
+        <p>Un texte signé par une psychologue qui accompagne les aidantes depuis 12 ans.</p>
+        <div class="meta"><span>8 min &nbsp;·&nbsp; Par Dr Hélène B.</span><span>10 avr.</span></div>
+      </article>
+
+      <article class="art">
+        <div class="photo" data-label="Bureau de notaire, dossier ouvert"></div>
+        <div class="cat">Comprendre mes droits</div>
+        <h3>Mandat de protection future&nbsp;: la démarche que personne ne te propose, et qui change tout.</h3>
+        <p>Comment l'aborder avec ton proche, sans heurter — et pourquoi le faire tôt.</p>
+        <div class="meta"><span>10 min &nbsp;·&nbsp; Par Maître F.</span><span>5 avr.</span></div>
+      </article>
+
+      <article class="art">
+        <div class="photo" data-label="Portrait — femme et sœur, salon, lumière chaude"></div>
+        <div class="cat">Témoignages</div>
+        <h3>« Avec ma sœur, on s'est mises d'accord sur tout — sauf l'essentiel. »</h3>
+        <p>Comment une médiation familiale leur a permis de retrouver leur lien, sans renoncer à leur père.</p>
+        <div class="meta"><span>9 min &nbsp;·&nbsp; Par Léa V.</span><span>1 avr.</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="by-cat" data-screen-label="Par catégorie">
+  <div class="wrap">
+    <div class="by-cat-head">
+      <div class="meta">
+        <span class="gold-rule"></span>
+        <span class="eyebrow">Explorer</span>
+      </div>
+      <h2>Naviguer par <em>catégorie.</em></h2>
+    </div>
+
+    <div class="by-cat-grid">
+      <article class="cat-card">
+        <div class="icon-num">12</div>
+        <h4>Comprendre<br />mes droits</h4>
+        <p>Articles</p>
+      </article>
+      <article class="cat-card">
+        <div class="icon-num">14</div>
+        <h4>Organiser<br />le quotidien</h4>
+        <p>Articles</p>
+      </article>
+      <article class="cat-card">
+        <div class="icon-num">11</div>
+        <h4>Prendre soin<br />de moi</h4>
+        <p>Articles</p>
+      </article>
+      <article class="cat-card">
+        <div class="icon-num">9</div>
+        <h4>Outils &amp;<br />ressources</h4>
+        <p>Articles</p>
+      </article>
+      <article class="cat-card">
+        <div class="icon-num">8</div>
+        <h4>Témoignages<br />de femmes</h4>
+        <p>Articles</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="b-news" data-screen-label="Newsletter">
+  <div class="wrap">
+    <div class="b-news-inner">
+      <h2>Recevoir Les Tribulations Dorées<br />directement dans ta boîte mail.</h2>
+      <p>Une lettre, un dimanche par mois. Lectures longues, outils pratiques, et la petite voix qui te manquait — pour cinq minutes calmes, juste à toi.</p>
+      <form class="b-news-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Inscrite ✓';">
+        <div class="input-row">
+          <input type="email" placeholder="ton-prénom@email.fr" required />
+          <button class="btn btn-primary" type="submit">Je m'inscris</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="color:var(--cream);margin-bottom:20px">
+          <img class="ornament" src="assets/logo.png" alt="" />
+          <span style="color:var(--cream)">Un Souffle Doré<small style="color:rgba(250,246,238,0.45)">Espace pour aidantes</small></span>
+        </div>
+        <p class="footer-tag">« Tu n'es plus seule. Et tu as une méthode. »</p>
+      </div>
+      <div>
+        <h4>Naviguer</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="methode.html">La méthode R.E.S.P.I.R.E</a></li>
+          <li><a href="cercle.html">Le Cercle Doré</a></li>
+          <li><a href="blog.html">Le journal</a></li>
+          <li><a href="apropos.html">À propos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Ressources</h4>
+        <ul>
+          <li><a href="blog.html">Comprendre mes droits</a></li>
+          <li><a href="blog.html">Organiser le quotidien</a></li>
+          <li><a href="blog.html">Prendre soin de moi</a></li>
+          <li><a href="blog.html">Outils &amp; ressources</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Rester en lien</h4>
+        <ul>
+          <li><a href="#">Les Tribulations Dorées</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="mailto:bonjour@unsouffledore.fr">bonjour@unsouffledore.fr</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Un Souffle Doré · Tous droits réservés</div>
+      <div>Mentions légales · CGU · Politique de confidentialité</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // simple chip toggle
+  document.querySelectorAll('.cat-chip').forEach(c => {
+    c.addEventListener('click', () => {
+      document.querySelectorAll('.cat-chip').forEach(x => x.classList.remove('active'));
+      c.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
