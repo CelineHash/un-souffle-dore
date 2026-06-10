@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les Tribulations Dorées — La newsletter des aidantes salariées</title>
+  <meta name="description" content="Tous les 15 jours, une lettre dans ta boîte. Pour nommer ce que tu portes en silence.">
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Open Graph pour Instagram -->
+  <meta property="og:title" content="Les Tribulations Dorées — La newsletter des aidantes">
+  <meta property="og:description" content="Tous les 15 jours, une lettre dans ta boîte. Pour nommer ce que tu portes en silence. Gratuit.">
+  <meta property="og:image" content="https://unsouffledore.fr/og-lettre.jpg">
+  <meta property="og:url" content="https://lettre.unsouffledore.fr">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── Design system ───────────────────────────────── */
+    :root {
+      --cream:        #FAF6EE;
+      --cream-deep:   #F5F1E9;
+      --tonal:        #EAE0D1;
+      --tonal-deep:   #DDD0BB;
+      --rose-gold:    #C36C57;
+      --rose-gold-dk: #A8553F;
+      --blush:        #F2A699;
+      --ink:          #2A2520;
+      --ink-soft:     #6B5D52;
+      --ink-faint:    #A39687;
+      --hairline:     #D9CFBE;
+      --serif: "Cormorant Garamond", "Times New Roman", serif;
+      --sans:  "DM Sans", -apple-system, system-ui, sans-serif;
+      --mono:  "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      font-size: 17px;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── Sticky bottom bar ───────────────────────────── */
+    .sticky-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+      background: var(--ink);
+      padding: 14px 32px;
+      display: flex; align-items: center; justify-content: center; gap: 24px;
+      transform: translateY(100%);
+      transition: transform .35s cubic-bezier(.4,0,.2,1);
+    }
+    .sticky-bar.visible { transform: translateY(0); }
+    .sticky-bar p {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 18px;
+      color: var(--cream);
+    }
+    .sticky-bar a {
+      background: var(--rose-gold);
+      color: var(--cream);
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      transition: background .2s;
+    }
+    .sticky-bar a:hover { background: var(--rose-gold-dk); }
+
+    /* ── Header ──────────────────────────────────────── */
+    .header {
+      padding: 22px 48px;
+      display: flex; align-items: center; justify-content: center;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .brand {
+      font-family: var(--serif);
+      font-size: 20px;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      text-align: center;
+    }
+    .brand small {
+      display: block;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-top: 3px;
+    }
+
+    /* ── Hero ────────────────────────────────────────── */
+    .hero {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 80px 32px 72px;
+      text-align: center;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      margin-bottom: 32px;
+      white-space: nowrap;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(42px, 6.5vw, 76px);
+      font-weight: 400;
+      line-height: 1.08;
+      color: var(--ink);
+      margin-bottom: 24px;
+      letter-spacing: -0.01em;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--rose-gold);
+    }
+    .hero-lede {
+      font-size: clamp(16px, 1.8vw, 19px);
+      line-height: 1.7;
+      color: var(--ink-soft);
+      margin-bottom: 48px;
+    }
+
+    /* ── Form ────────────────────────────────────────── */
+    .form-wrap {
+      max-width: 460px;
+      margin: 0 auto;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .form-input {
+      width: 100%;
+      padding: 14px 18px;
+      font-family: var(--sans);
+      font-size: 15px;
+      color: var(--ink);
+      background: white;
+      border: 1px solid var(--hairline);
+      border-radius: 8px;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .form-input::placeholder { color: var(--ink-faint); }
+    .form-input:focus { border-color: var(--rose-gold); }
+    .form-question { margin-top: 10px; text-align: left; }
+    .question-label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
+    }
+    .form-textarea {
+      width: 100%;
+      padding: 14px 18px;
+      font-family: var(--sans);
+      font-size: 15px;
+      color: var(--ink);
+      background: white;
+      border: 1px solid var(--hairline);
+      border-radius: 8px;
+      outline: none;
+      resize: vertical;
+      min-height: 88px;
+      line-height: 1.55;
+      transition: border-color .2s;
+    }
+    .form-textarea::placeholder { color: var(--ink-faint); }
+    .form-textarea:focus { border-color: var(--rose-gold); }
+    .btn-submit {
+      width: 100%;
+      padding: 16px 28px;
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--cream);
+      background: var(--rose-gold);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 28px -8px rgba(168,85,63,0.5);
+      transition: background .2s, transform .15s;
+    }
+    .btn-submit:hover { background: var(--rose-gold-dk); transform: translateY(-1px); }
+    .form-hint {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--ink-faint);
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    /* ── Divider ─────────────────────────────────────── */
+    .divider {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 32px;
+      border: none;
+      border-top: 1px solid var(--hairline);
+    }
+
+    /* ── Proof bar ───────────────────────────────────── */
+    .proof-bar {
+      background: var(--cream-deep);
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      padding: 20px 32px;
+      text-align: center;
+    }
+    .proof-bar p {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .proof-bar span {
+      color: var(--rose-gold);
+    }
+
+    /* ── Pillars ─────────────────────────────────────── */
+    .pillars {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 80px 32px;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .section-eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(30px, 4vw, 46px);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--rose-gold);
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .pillar {
+      background: var(--cream-deep);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 32px 28px;
+    }
+    .pillar-icon {
+      color: var(--rose-gold);
+      margin-bottom: 20px;
+    }
+    .pillar h3 {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+    .pillar p {
+      font-size: 15px;
+      color: var(--ink-soft);
+      line-height: 1.65;
+    }
+
+    /* ── Letter excerpt ──────────────────────────────── */
+    .excerpt-section {
+      background: var(--tonal);
+      padding: 80px 32px;
+    }
+    .excerpt-inner {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+    .excerpt-header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+    .letter-card {
+      background: var(--cream);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 40px 44px;
+      position: relative;
+      overflow: hidden;
+      max-height: 360px;
+    }
+    .letter-stamp {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 28px;
+    }
+    .letter-salut {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-style: italic;
+      color: var(--ink-soft);
+      margin-bottom: 20px;
+    }
+    .letter-body {
+      font-family: var(--serif);
+      font-size: 19px;
+      line-height: 1.8;
+      color: var(--ink);
+      font-style: italic;
+    }
+    .letter-body p { margin-bottom: 16px; }
+    .letter-body p:last-child { margin-bottom: 0; }
+    .letter-fade {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 90px;
+      background: linear-gradient(to bottom, transparent, var(--cream));
+      border-radius: 0 0 12px 12px;
+      pointer-events: none;
+    }
+    .excerpt-cta {
+      text-align: center;
+      margin-top: 24px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+    .excerpt-cta a {
+      color: var(--rose-gold);
+      border-bottom: 1px solid var(--rose-gold);
+      transition: opacity .2s;
+    }
+    .excerpt-cta a:hover { opacity: .7; }
+
+    /* ── Format block ────────────────────────────────── */
+    .format-section {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 80px 32px;
+      text-align: center;
+    }
+    .format-section h2 {
+      font-family: var(--serif);
+      font-size: clamp(28px, 3.5vw, 42px);
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 24px;
+      color: var(--ink);
+    }
+    .format-section h2 em { font-style: italic; color: var(--rose-gold); }
+    .format-section p {
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--ink-soft);
+      margin-bottom: 16px;
+    }
+    .format-section p:last-of-type { margin-bottom: 0; }
+    .gold-rule {
+      width: 48px; height: 1px;
+      background: var(--rose-gold);
+      margin: 32px auto;
+    }
+    .format-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 32px;
+    }
+    .format-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      border: 1px solid var(--hairline);
+      border-radius: 2px;
+      padding: 7px 12px;
+    }
+
+    /* ── Bottom CTA ──────────────────────────────────── */
+    .bottom-cta {
+      background: var(--cream-deep);
+      border-top: 1px solid var(--hairline);
+      padding: 80px 32px 100px;
+      text-align: center;
+    }
+    .bottom-cta h2 {
+      font-family: var(--serif);
+      font-size: clamp(32px, 4.5vw, 52px);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      color: var(--ink);
+    }
+    .bottom-cta h2 em { font-style: italic; color: var(--rose-gold); }
+    .bottom-cta .sub {
+      font-size: 16px;
+      color: var(--ink-soft);
+      line-height: 1.65;
+      max-width: 460px;
+      margin: 0 auto 44px;
+    }
+
+    /* ── Footer ──────────────────────────────────────── */
+    .footer {
+      background: var(--ink);
+      padding: 28px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer span {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: rgba(250,246,238,0.4);
+    }
+    .footer a {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: rgba(250,246,238,0.55);
+      transition: color .2s;
+    }
+    .footer a:hover { color: var(--cream); }
+
+    /* ── Mobile ──────────────────────────────────────── */
+    @media (max-width: 680px) {
+      .header { padding: 18px 24px; }
+      .hero { padding: 52px 24px 56px; }
+      .eyebrow { white-space: normal; }
+      .form-row { grid-template-columns: 1fr; }
+      .pillars { padding: 56px 24px; }
+      .pillars-grid { grid-template-columns: 1fr; gap: 14px; }
+      .excerpt-section { padding: 56px 24px; }
+      .letter-card { padding: 28px 24px; }
+      .format-section { padding: 56px 24px; }
+      .bottom-cta { padding: 56px 24px 80px; }
+      .footer { padding: 24px; flex-direction: column; align-items: center; text-align: center; }
+      .sticky-bar { flex-direction: column; gap: 10px; padding: 16px 20px; }
+      .sticky-bar p { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Sticky bottom bar -->
+<div class="sticky-bar" id="sticky-bar">
+  <p>Les Tribulations Dorées</p>
+  <a href="#form-bottom">S'abonner gratuitement</a>
+</div>
+
+<!-- Header minimal -->
+<header class="header">
+  <div class="brand">
+    Un Souffle Doré
+    <small>La newsletter</small>
+  </div>
+</header>
+
+<!-- Hero with form -->
+<section class="hero">
+  <p class="eyebrow">Les Tribulations Dorées &nbsp;·&nbsp; Bimensuelle &nbsp;·&nbsp; Gratuite</p>
+
+  <h1>La lettre qui nomme<br>ce que tu portes<br><em>en silence</em></h1>
+
+  <p class="hero-lede">
+    Tous les 15 jours, une lettre dans ta boîte. Parfois c'est Céline. Parfois c'est une aidante qui veut partager son bout de chemin avec toi.<br><br>
+    Parce que mettre des mots sur ce qu'on porte, c'est déjà commencer à respirer.
+  </p>
+
+  <form class="form-wrap" id="form-hero" novalidate>
+    <div class="form-row">
+      <input type="text"  class="form-input" name="fields[first_name]" placeholder="Ton prénom"        autocomplete="given-name">
+      <input type="email" class="form-input" name="email_address"      placeholder="Ton adresse email" autocomplete="email" required>
+    </div>
+    <div class="form-question">
+      <span class="question-label">Quelle est ta plus grande difficulté en ce moment en tant qu'aidante ?</span>
+      <textarea class="form-textarea" name="fields[plus_grande_difficulte]" placeholder="Ta réponse..." rows="3"></textarea>
+    </div>
+    <button class="btn-submit" type="submit">Je rejoins Les Tribulations Dorées</button>
+    <p class="form-hint">Gratuit &nbsp;·&nbsp; Aucun spam &nbsp;·&nbsp; Désabonnement en 1 clic</p>
+  </form>
+</section>
+
+<!-- Proof bar -->
+<div class="proof-bar">
+  <p>Bientôt <span>100 aidantes</span> lisent Les Tribulations Dorées &nbsp;·&nbsp; Rejoins-les</p>
+</div>
+
+<!-- Pillars -->
+<section class="pillars">
+  <div class="section-header">
+    <p class="section-eyebrow">Ce que tu trouveras</p>
+    <h2 class="section-title">Une lettre, pas un cours.<br><em>Une présence, pas une leçon.</em></h2>
+  </div>
+
+  <div class="pillars-grid">
+
+    <div class="pillar">
+      <div class="pillar-icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="7" r="3.5"/>
+          <path d="M4.5 19c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/>
+        </svg>
+      </div>
+      <h3>Des voix qui te ressemblent</h3>
+      <p>Témoignages d'aidantes salariées qui font avec, qui doutent, qui avancent. Pour ne pas te sentir seule dans ce que tu traverses.</p>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="16" height="16" rx="2"/>
+          <path d="M7 8h8M7 12h6M7 16h7"/>
+        </svg>
+      </div>
+      <h3>Ce que tu as le droit de savoir</h3>
+      <p>Congé proche aidant, AJPA, droits employeur : les ressources qui existent mais que personne ne t'explique clairement.</p>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 3.5C11 3.5 17.5 7 17.5 12C17.5 15.6 14.6 18.5 11 18.5C7.4 18.5 4.5 15.6 4.5 12C4.5 7 11 3.5 11 3.5Z"/>
+          <path d="M8.5 12l2 2 3-3"/>
+        </svg>
+      </div>
+      <h3>Des outils pour tenir</h3>
+      <p>Extraits de la méthode R.E.S.P.I.R.E et des pistes concrètes pour organiser ta tête, alléger ta charge, reprendre du souffle.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- Letter excerpt -->
+<section class="excerpt-section">
+  <div class="excerpt-inner">
+    <div class="excerpt-header">
+      <p class="section-eyebrow">Un avant-goût</p>
+      <h2 class="section-title">À quoi ça <em>ressemble</em>&nbsp;?</h2>
+    </div>
+
+    <div class="letter-card">
+      <div class="letter-stamp">Extrait &nbsp;—&nbsp; Les Tribulations Dorées #1</div>
+      <p class="letter-salut">Chère aidante,</p>
+      <div class="letter-body">
+        <p>Ce matin, j'ai reçu un message d'une abonnée. Elle s'appelle Sophie. Elle m'écrit à 6h47, avant que ses enfants se réveillent, avant de se préparer pour le bureau, avant de penser à son père.</p>
+        <p>« Je ne sais plus où je commence et où je m'arrête. »</p>
+        <p>J'ai relu cette phrase plusieurs fois. Parce que c'est exactement ça, le problème. On gère la vie des autres avec une telle précision, une telle constance, qu'on finit par ne plus distinguer ses propres contours...</p>
+      </div>
+      <div class="letter-fade"></div>
+    </div>
+
+    <p class="excerpt-cta">
+      La suite est réservée aux abonnées &nbsp;&nbsp;<a href="#form-bottom">Je m'abonne</a>
+    </p>
+  </div>
+</section>
+
+<!-- Format block -->
+<section class="format-section">
+  <p class="section-eyebrow" style="color: var(--ink-faint);">Le format</p>
+  <h2>Une lettre courte,<br><em>vraie, bimensuelle.</em></h2>
+
+  <div class="gold-rule"></div>
+
+  <p>On n'est pas là pour te donner du travail supplémentaire. On est là pour t'offrir un moment à toi. 5 à 8 minutes de lecture, tous les 15 jours, dans ta boîte mail.</p>
+  <p>Parfois c'est un témoignage. Parfois c'est une ressource concrète. Parfois c'est juste une pensée qui nomme ce que tu ressens sans savoir le formuler.</p>
+
+  <div class="format-tags">
+    <span class="format-tag">Bimensuelle</span>
+    <span class="format-tag">5 à 8 min de lecture</span>
+    <span class="format-tag">Témoignages</span>
+    <span class="format-tag">Ressources pratiques</span>
+    <span class="format-tag">Méthode R.E.S.P.I.R.E</span>
+    <span class="format-tag">Aucun spam</span>
+  </div>
+</section>
+
+<!-- Bottom CTA -->
+<section class="bottom-cta" id="form-bottom">
+  <h2>Prête à <em>souffler</em>&nbsp;?</h2>
+  <p class="sub">
+    Rejoins les aidantes qui lisent Les Tribulations Dorées tous les 15 jours.<br>
+    Gratuit, pour toujours.
+  </p>
+
+  <form class="form-wrap" novalidate>
+    <div class="form-row">
+      <input type="text"  class="form-input" name="fields[first_name]" placeholder="Ton prénom"        autocomplete="given-name">
+      <input type="email" class="form-input" name="email_address"      placeholder="Ton adresse email" autocomplete="email" required>
+    </div>
+    <div class="form-question">
+      <span class="question-label">Quelle est ta plus grande difficulté en ce moment en tant qu'aidante ?</span>
+      <textarea class="form-textarea" name="fields[plus_grande_difficulte]" placeholder="Ta réponse..." rows="3"></textarea>
+    </div>
+    <button class="btn-submit" type="submit">Je rejoins Les Tribulations Dorées</button>
+    <p class="form-hint">Gratuit &nbsp;·&nbsp; Aucun spam &nbsp;·&nbsp; Désabonnement en 1 clic</p>
+  </form>
+</section>
+
+<!-- Footer minimal -->
+<footer class="footer">
+  <span>© 2026 Un Souffle Doré</span>
+  <a href="https://unsouffledore.fr">unsouffledore.fr</a>
+</footer>
+
+<script>
+  // Sticky bar
+  const bar = document.getElementById('sticky-bar');
+  const hero = document.querySelector('.hero');
+  const observer = new IntersectionObserver(([entry]) => {
+    bar.classList.toggle('visible', !entry.isIntersecting);
+  }, { threshold: 0 });
+  observer.observe(hero);
+
+  // Kit form submission
+  // Si le nom du champ difficulté dans Kit est différent de "plus_grande_difficulte",
+  // mets à jour KIT_DIFFICULTY_FIELD ci-dessous.
+  const KIT_URL = 'https://app.kit.com/forms/9547159/subscriptions';
+  const KIT_DIFFICULTY_FIELD = 'plus_grande_difficulte';
+
+  function showSuccess(form) {
+    form.innerHTML = `
+      <div style="text-align:center;padding:40px 0 32px;">
+        <p style="font-family:var(--serif);font-size:32px;font-style:italic;color:var(--rose-gold);margin-bottom:14px;">C'est fait ✦</p>
+        <p style="color:var(--ink-soft);font-size:15px;line-height:1.6;">Vérifie ta boîte mail pour confirmer ton inscription.<br>À très vite dans ta boîte.</p>
+      </div>`;
+  }
+
+  document.querySelectorAll('form.form-wrap').forEach(function(form) {
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var emailEl = form.querySelector('[name="email_address"]');
+      if (!emailEl.value.trim()) { emailEl.focus(); return; }
+
+      var btn = form.querySelector('.btn-submit');
+      btn.disabled = true;
+      btn.textContent = 'Envoi en cours…';
+
+      var params = new URLSearchParams();
+      params.append('email_address', emailEl.value.trim());
+      var fn = form.querySelector('[name="fields[first_name]"]');
+      if (fn && fn.value.trim()) params.append('fields[first_name]', fn.value.trim());
+      var diff = form.querySelector('[name="fields[' + KIT_DIFFICULTY_FIELD + ']"]');
+      if (diff && diff.value.trim()) params.append('fields[' + KIT_DIFFICULTY_FIELD + ']', diff.value.trim());
+
+      fetch(KIT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: params
+      })
+      .then(function() { showSuccess(form); })
+      .catch(function() {
+        btn.disabled = false;
+        btn.textContent = 'Je rejoins Les Tribulations Dorées';
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
