@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Les Tribulations Dorées — La newsletter d'Un Souffle Doré</title>
   <meta name="description" content="Des brèves de la vie d'aidante, pour nommer ce que tu portes. Gratuit, deux fois par mois.">
 
@@ -38,7 +38,11 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      overscroll-behavior: none;
+    }
     body {
       font-family: var(--sans);
       font-size: 17px;
@@ -49,6 +53,9 @@
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
       position: relative;
+      overflow-x: hidden;
+      overscroll-behavior: none;
+      -webkit-overflow-scrolling: touch;
     }
     img { max-width: 100%; display: block; }
     a { color: inherit; text-decoration: none; }
@@ -57,8 +64,10 @@
     /* Grain overlay, discret, sur toute la page */
     body::after {
       content: "";
-      position: fixed;
-      inset: 0;
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
       z-index: 1;
       pointer-events: none;
       opacity: 0.035;
@@ -71,6 +80,7 @@
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
       background: var(--noir);
       padding: 14px 32px;
+      padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
       display: flex; align-items: center; justify-content: center; gap: 24px;
       transform: translateY(100%);
       transition: transform .35s cubic-bezier(.4,0,.2,1);
