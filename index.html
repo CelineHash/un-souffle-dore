@@ -1,603 +1,148 @@
-<!DOCTYPE html><html lang="fr"><head>
-
+<!doctype html>
+<html lang="fr">
+<head>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Le Cercle Doré — Un Souffle Doré</title>
+<title>Un Souffle Doré</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,300..900&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<style>
-  /* hero */
-  .c-hero { padding: 80px 0 100px; background: var(--ink); color: var(--cream); position: relative; overflow: hidden; }
-  .c-hero::before { content: ""; position: absolute; top: -250px; right: -200px; width: 760px; height: 760px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, rgba(242,166,153,0.22) 0%, rgba(195,108,87,0.14) 40%, transparent 70%); pointer-events: none; }
-  .c-hero::after { content: ""; position: absolute; bottom: -300px; left: -150px; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle at 70% 30%, rgba(212,165,116,0.15) 0%, transparent 65%); pointer-events: none; }
-  .c-hero-inner { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; gap: 80px; align-items: center; }
-  .c-hero .meta { display: flex; align-items: center; gap: 14px; margin-bottom: 32px; }
-  .c-hero .meta .gold-rule { background: var(--blush); }
-  .c-hero .meta .eyebrow { color: var(--blush); }
-  .c-hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(48px, 6vw, 96px); line-height: 1.0; letter-spacing: -0.015em; margin-bottom: 32px; }
-  .c-hero h1 em { font-style: italic; color: var(--blush); font-weight: 300; }
-  .c-hero p.lede { color: rgba(250,246,238,0.78); font-size: 19px; line-height: 1.6; max-width: 520px; margin-bottom: 40px; }
-  .c-hero .actions { display: flex; gap: 14px; flex-wrap: wrap; }
-  .c-hero .btn-primary { background: var(--blush); color: var(--ink); }
-  .c-hero .btn-primary:hover { background: var(--blush-soft); }
-  .c-hero .btn-ghost { border-color: rgba(255,255,255,0.45); color: var(--cream); }
-  .c-hero .btn-ghost:hover { background: var(--cream); color: var(--ink); }
-
-  /* big visual circle */
-  .circle-art {
-    aspect-ratio: 1 / 1;
-    width: 100%;
-    max-width: 540px;
-    border-radius: 50%;
-    background:
-      radial-gradient(circle at 30% 30%, var(--blush) 0%, var(--rose-gold) 50%, var(--rose-gold-dk) 100%);
-    box-shadow: 0 60px 120px -40px rgba(195,108,87,0.55), inset -10px -20px 60px rgba(0,0,0,0.18), inset 10px 10px 30px rgba(255,255,255,0.15);
-    position: relative;
-    margin-left: auto;
-  }
-  .circle-art .ring {
-    position: absolute; inset: -28px;
-    border: 1px solid rgba(242,166,153,0.35);
-    border-radius: 50%;
-  }
-  .circle-art .ring.r2 { inset: -56px; opacity: 0.5; }
-  .circle-art .ring.r3 { inset: -84px; opacity: 0.25; }
-  .circle-art .label {
-    position: absolute;
-    bottom: 40px; left: 50%; transform: translateX(-50%);
-    text-align: center;
-    color: var(--cream);
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 24px;
-    line-height: 1.2;
-    max-width: 78%;
-  }
-  .circle-art .label small {
-    display: block;
-    font-family: var(--mono);
-    font-style: normal;
-    font-size: 10px;
-    letter-spacing: 0.22em;
-    color: rgba(255,255,255,0.7);
-    text-transform: uppercase;
-    margin-top: 12px;
-  }
-
-  /* what's inside */
-  .inside { padding: 140px 0 120px; }
-  .inside-head { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-bottom: 80px; align-items: end; }
-  .inside-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 5vw, 72px); line-height: 1.0; letter-spacing: -0.012em; }
-  .inside-head h2 em { font-style: italic; color: var(--rose-gold); font-weight: 300; }
-  .inside-head p { color: var(--ink-soft); font-size: 18px; line-height: 1.6; max-width: 460px; }
-
-  .inside-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-auto-rows: 240px;
-    gap: 20px;
-  }
-  .feature {
-    background: var(--cream-deep);
-    border: 1px solid var(--hairline);
-    border-radius: 2px;
-    padding: 32px 28px;
-    display: flex; flex-direction: column;
-    position: relative; overflow: hidden;
-    transition: background .25s ease;
-  }
-  .feature:hover { background: var(--tonal); }
-  .feature .num {
-    font-family: var(--mono); font-size: 11px; color: var(--rose-gold);
-    letter-spacing: 0.2em; text-transform: uppercase;
-    margin-bottom: 18px;
-  }
-  .feature h3 {
-    font-family: var(--serif); font-weight: 400; font-style: italic;
-    font-size: 26px; line-height: 1.2; color: var(--ink);
-    margin-bottom: 14px;
-    text-wrap: balance;
-  }
-  .feature p {
-    font-size: 14px; line-height: 1.55; color: var(--ink-soft);
-    margin-top: auto;
-  }
-
-  .feature.big {
-    grid-column: span 2; grid-row: span 2;
-    padding: 44px;
-    background: var(--ink); color: var(--cream); border-color: transparent;
-  }
-  .feature.big .num { color: var(--blush); margin-bottom: 28px; }
-  .feature.big h3 { font-size: 40px; color: var(--cream); line-height: 1.15; margin-bottom: 20px; }
-  .feature.big p { color: rgba(250,246,238,0.72); font-size: 16px; max-width: 90%; line-height: 1.6; }
-
-  .feature.accent { background: var(--blush-soft); border-color: transparent; }
-  .feature.accent:hover { background: var(--blush); }
-  .feature.accent .num { color: var(--rose-gold-dk); }
-
-  /* "Une semaine au Cercle" */
-  .week { padding: 140px 0; background: var(--cream-deep); }
-  .week-head { display: flex; align-items: end; justify-content: space-between; margin-bottom: 60px; flex-wrap: wrap; gap: 24px; }
-  .week-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.05; letter-spacing: -0.01em; }
-  .week-head h2 em { font-style: italic; color: var(--rose-gold); font-weight: 300; }
-
-  .week-table {
-    background: var(--cream);
-    border: 1px solid var(--hairline);
-    border-radius: 2px;
-    overflow: hidden;
-  }
-  .week-row {
-    display: grid;
-    grid-template-columns: 140px 1fr 1fr 220px;
-    gap: 24px;
-    padding: 28px 32px;
-    border-bottom: 1px solid var(--hairline);
-    align-items: center;
-  }
-  .week-row:last-child { border-bottom: 0; }
-  .week-row.head { background: var(--cream-deep); padding: 16px 32px; }
-  .week-row.head > div { font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; color: var(--ink-faint); text-transform: uppercase; }
-  .week-day { font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em; color: var(--rose-gold); text-transform: uppercase; }
-  .week-title { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--ink); }
-  .week-desc { font-size: 14px; color: var(--ink-soft); line-height: 1.55; }
-  .week-format { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); letter-spacing: 0.1em; text-transform: uppercase; text-align: right; }
-
-  /* pricing */
-  .pricing { padding: 140px 0; }
-  .pricing-head { text-align: center; max-width: 720px; margin: 0 auto 80px; }
-  .pricing-head .meta { justify-content: center; display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
-  .pricing-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 5vw, 72px); line-height: 1.0; letter-spacing: -0.012em; }
-  .pricing-head h2 em { font-style: italic; color: var(--rose-gold); font-weight: 300; }
-  .pricing-head p { color: var(--ink-soft); font-size: 18px; line-height: 1.6; margin-top: 24px; }
-
-  .plans { display: grid; grid-template-columns: 1fr 1.1fr; gap: 32px; max-width: 1080px; margin: 0 auto; }
-  .plan { background: var(--cream); border: 1px solid var(--hairline); border-radius: 2px; padding: 48px; }
-  .plan.feat { background: var(--ink); color: var(--cream); border-color: transparent; box-shadow: 0 40px 80px -40px rgba(42,37,32,0.4); position: relative; }
-  .plan.feat::before {
-    content: "Recommandé"; position: absolute; top: -14px; left: 48px;
-    background: var(--blush); color: var(--ink);
-    font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
-    padding: 7px 14px; border-radius: 999px;
-  }
-  .plan .plan-name { font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; color: var(--ink-faint); text-transform: uppercase; margin-bottom: 22px; }
-  .plan.feat .plan-name { color: var(--blush); }
-  .plan h3 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 36px; line-height: 1.1; color: var(--ink); margin-bottom: 18px; }
-  .plan.feat h3 { color: var(--cream); }
-  .plan .price { display: flex; align-items: baseline; gap: 10px; margin: 20px 0 4px; }
-  .plan .price .n { font-family: var(--serif); font-size: 80px; font-weight: 300; line-height: 1; color: var(--rose-gold); }
-  .plan.feat .price .n { color: var(--blush); }
-  .plan .price .cur { font-family: var(--serif); font-size: 32px; color: var(--ink-faint); }
-  .plan.feat .price .cur { color: var(--ink-faint); }
-  .plan .per { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; color: var(--ink-faint); text-transform: uppercase; margin-bottom: 32px; }
-  .plan ul { list-style: none; display: grid; gap: 14px; margin-bottom: 32px; }
-  .plan li { display: grid; grid-template-columns: 18px 1fr; gap: 12px; font-size: 15px; color: var(--ink); line-height: 1.5; }
-  .plan li::before { content: ""; display: block; width: 6px; height: 6px; border-radius: 50%; background: var(--rose-gold); margin-top: 9px; }
-  .plan.feat li { color: rgba(250,246,238,0.85); }
-  .plan.feat li::before { background: var(--blush); }
-  .plan .btn { width: 100%; justify-content: center; }
-  .plan.feat .btn-primary { background: var(--blush); color: var(--ink); }
-  .plan.feat .btn-primary:hover { background: var(--blush-soft); }
-
-  /* testimonials */
-  .testimonies { padding: 140px 0; background: var(--cream-deep); }
-  .testimonies-head { display: flex; align-items: end; justify-content: space-between; margin-bottom: 60px; }
-  .testimonies-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.05; letter-spacing: -0.01em; }
-  .testimonies-head h2 em { font-style: italic; color: var(--rose-gold); font-weight: 300; }
-
-  .t-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
-  .t-card { background: var(--cream); border: 1px solid var(--hairline); border-radius: 2px; padding: 40px; display: flex; flex-direction: column; }
-  .t-card .mark { font-family: var(--serif); font-size: 64px; line-height: 0.6; color: var(--rose-gold); font-style: italic; margin-bottom: 14px; }
-  .t-card blockquote { font-family: var(--serif); font-style: italic; font-size: 22px; line-height: 1.35; color: var(--ink); margin-bottom: 28px; }
-  .t-card .cite { margin-top: auto; padding-top: 24px; border-top: 1px solid var(--hairline); display: flex; gap: 14px; align-items: center; }
-  .t-card .avatar {
-    width: 44px; height: 44px; border-radius: 50%;
-    background: repeating-linear-gradient(135deg, var(--blush-soft) 0 8px, var(--blush) 8px 16px);
-    flex-shrink: 0;
-  }
-  .t-card .who { font-family: var(--sans); font-size: 14px; color: var(--ink); font-weight: 500; }
-  .t-card .who small { display: block; font-weight: 400; color: var(--ink-soft); margin-top: 2px; }
-  .t-card.placeholder { background: transparent; border: 1px dashed var(--hairline); padding: 40px; }
-  .t-card.placeholder .ph {
-    font-family: var(--mono); font-size: 11px; color: var(--ink-faint);
-    letter-spacing: 0.18em; text-transform: uppercase; text-align: center; padding: 32px 0;
-  }
-
-  /* FAQ */
-  .faq { padding: 140px 0; }
-  .faq-grid { display: grid; grid-template-columns: 0.7fr 1fr; gap: 80px; }
-  .faq h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.05; letter-spacing: -0.01em; }
-  .faq h2 em { font-style: italic; color: var(--rose-gold); font-weight: 300; }
-  .faq-list { border-top: 1px solid var(--hairline); }
-  .faq-item { border-bottom: 1px solid var(--hairline); padding: 28px 0; }
-  .faq-item summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: start; gap: 24px; font-family: var(--serif); font-style: italic; font-size: 22px; line-height: 1.3; color: var(--ink); }
-  .faq-item summary::-webkit-details-marker { display: none; }
-  .faq-item summary::after { content: "+"; font-family: var(--serif); font-size: 28px; color: var(--rose-gold); line-height: 1; flex-shrink: 0; transition: transform .2s; }
-  .faq-item[open] summary::after { content: "−"; }
-  .faq-item p { margin-top: 18px; font-size: 16px; color: var(--ink-soft); line-height: 1.65; max-width: 640px; }
-
-  /* final */
-  .final { padding: 140px 0; background: var(--ink); color: var(--cream); text-align: center; }
-  .final h2 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(36px, 4.8vw, 72px); line-height: 1.1; max-width: 900px; margin: 0 auto 40px; letter-spacing: -0.01em; }
-  .final h2 em { color: var(--blush); }
-  .final .btn-primary { background: var(--blush); color: var(--ink); }
-  .final .btn-primary:hover { background: var(--blush-soft); }
-
-  @media (max-width: 1100px) {
-    .c-hero-inner, .inside-head, .faq-grid, .plans { grid-template-columns: 1fr; gap: 48px; }
-    .inside-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: minmax(220px, auto); }
-    .feature.big { grid-column: span 2; grid-row: auto; }
-    .t-grid { grid-template-columns: 1fr; }
-    .week-row { grid-template-columns: 1fr; gap: 8px; }
-    .week-format { text-align: left; }
-  }
-</style>
 </head>
-<body style="">
+<body>
 
-<header class="nav" data-screen-label="Header / Nav">
-  <div class="nav-row">
-    <a class="brand" href="index.html"><img class="ornament" src="assets/logo.png" alt=""><span>Un Souffle Doré<small>Espace pour aidantes</small></span></a>
-    <nav class="nav-links">
-      <a href="index.html">Accueil</a>
-      <a href="methode.html">La méthode R.E.S.P.I.R.E</a>
-      <a href="cercle.html" class="active">Le Cercle Doré</a>
-      <a href="blog.html">Le journal</a>
-      <a href="apropos.html">À propos</a>
-      <a href="cercle.html" class="btn btn-primary" style="padding:11px 18px;font-size:13px">Rejoindre le Cercle</a>
-    </nav>
+<main class="home">
+  <div class="rose-glyph" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 230">
+        <defs>
+          <path id="petalBroad3" d="M0,-1.1 C-9,-6.5 -16,-12.5 -17,-19.5 C-17.6,-24.5 -13,-27 -14.5,-30.5 C-11,-33.2 -3,-33.4 0,-29.9 C3,-33.4 11,-33.2 14.5,-30.5 C13,-27 17.6,-24.5 17,-19.5 C16,-12.5 9,-6.5 0,-1.1 Z"/>
+          <path id="petalSmall3" d="M0,-0.6 C-5.5,-4 -10,-7.8 -10.5,-13 C-10.8,-16.5 -7.5,-18 -8.5,-20.5 C-6,-22.3 -1,-22.4 0,-20 C1,-22.4 6,-22.3 8.5,-20.5 C7.5,-18 10.8,-16.5 10.5,-13 C10,-7.8 5.5,-4 0,-0.6 Z"/>
+          <path id="creaseBroad3" d="M0,-3.4 C-3,-11.5 -1,-21.9 0,-29.4 M0,-3.4 C3,-11.5 1,-20.7 0,-27.7" fill="none"/>
+          <path id="creaseSmall3" d="M0,-1.8 C-2,-6.9 -1,-12.6 0,-17.8" fill="none"/>
+          <path id="leafletShape3" d="M0,0 C10,-5 19,-3 22,5 C19,14 9,15 0,10 C-3,7 -3,3 0,0 Z"/>
+          <path id="leafletVein3" d="M2,2 C9,3 15,5 19,8" fill="none"/>
+          <linearGradient id="sheenA3" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#E09A72"/>
+            <stop offset="45%" stop-color="#9C5233"/>
+            <stop offset="100%" stop-color="#5E2A1C"/>
+          </linearGradient>
+          <linearGradient id="sheenB3" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#A84838"/>
+            <stop offset="50%" stop-color="#6E1620"/>
+            <stop offset="100%" stop-color="#3E1218"/>
+          </linearGradient>
+          <linearGradient id="leafSheen3" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#63483A"/>
+            <stop offset="100%" stop-color="#2A1E17"/>
+          </linearGradient>
+          <radialGradient id="glow3" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#E5977E" stop-opacity=".3"/>
+            <stop offset="100%" stop-color="#E5977E" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="blurSoft3" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="7"/>
+          </filter>
+        </defs>
+        <g transform="translate(80,132) scale(.82) translate(-80,-132)">
+          <ellipse cx="82" cy="76" rx="52" ry="48" fill="url(#glow3)" filter="url(#blurSoft3)"/>
+          <g fill-rule="nonzero">
+            <use href="#petalBroad3" transform="translate(82,80) rotate(72) scale(1.3)" fill="url(#sheenB3)" stroke="#42201A" stroke-opacity=".4" stroke-width=".6"/>
+            <use href="#creaseBroad3" transform="translate(82,80) rotate(72) scale(1.3)" stroke="#42201A" stroke-opacity=".45" stroke-width=".5"/>
+            <use href="#petalBroad3" transform="translate(81,81) rotate(113) scale(1.18)" fill="url(#sheenB3)" stroke="#42201A" stroke-opacity=".4" stroke-width=".6"/>
+            <use href="#creaseBroad3" transform="translate(81,81) rotate(113) scale(1.18)" stroke="#42201A" stroke-opacity=".45" stroke-width=".5"/>
+            <use href="#petalBroad3" transform="translate(82,80) rotate(152) scale(1.26)" fill="url(#sheenA3)" stroke="#42201A" stroke-opacity=".4" stroke-width=".6"/>
+            <use href="#creaseBroad3" transform="translate(82,80) rotate(152) scale(1.26)" stroke="#42201A" stroke-opacity=".45" stroke-width=".5"/>
+            <use href="#petalBroad3" transform="translate(82,80) rotate(193) scale(1.32)" fill="url(#sheenB3)" stroke="#42201A" stroke-opacity=".4" stroke-width=".6"/>
+            <use href="#creaseBroad3" transform="translate(82,80) rotate(193) scale(1.32)" stroke="#42201A" stroke-opacity=".45" stroke-width=".5"/>
+            <use href="#petalBroad3" transform="translate(82,80) rotate(232) scale(1.2)" fill="url(#sheenA3)" stroke="#42201A" stroke-opacity=".4" stroke-width=".6"/>
+            <use href="#creaseBroad3" transform="translate(82,80) rotate(232) scale(1.2)" stroke="#42201A" stroke-opacity=".45" stroke-width=".5"/>
+            <use href="#petalBroad3" transform="translate(82,80) rotate(273) scale(1.3)" fill="url(#sheenB3)" stroke="#42201A" stroke-opacity=".4" stroke-width=".6"/>
+            <use href="#creaseBroad3" transform="translate(82,80) rotate(273) scale(1.3)" stroke="#42201A" stroke-opacity=".45" stroke-width=".5"/>
+            <use href="#petalBroad3" transform="translate(82,80) rotate(313) scale(1.22)" fill="url(#sheenB3)" stroke="#42201A" stroke-opacity=".4" stroke-width=".6"/>
+            <use href="#creaseBroad3" transform="translate(82,80) rotate(313) scale(1.22)" stroke="#42201A" stroke-opacity=".45" stroke-width=".5"/>
+            <use href="#petalBroad3" transform="translate(82,80) rotate(-6) scale(1.28)" fill="url(#sheenB3)" stroke="#42201A" stroke-opacity=".4" stroke-width=".6"/>
+            <use href="#creaseBroad3" transform="translate(82,80) rotate(-6) scale(1.28)" stroke="#42201A" stroke-opacity=".45" stroke-width=".5"/>
+            <use href="#petalBroad3" transform="translate(83,79) rotate(33) scale(1.2)" fill="url(#sheenA3)" stroke="#42201A" stroke-opacity=".4" stroke-width=".6"/>
+            <use href="#creaseBroad3" transform="translate(83,79) rotate(33) scale(1.2)" stroke="#42201A" stroke-opacity=".45" stroke-width=".5"/>
+          </g>
+          <g>
+            <use href="#petalBroad3" transform="translate(80,76) rotate(2) scale(.9)" fill="url(#sheenA3)" stroke="#42201A" stroke-opacity=".38" stroke-width=".5"/>
+            <use href="#creaseBroad3" transform="translate(80,76) rotate(2) scale(.9)" stroke="#42201A" stroke-opacity=".4" stroke-width=".4"/>
+            <use href="#petalBroad3" transform="translate(80,76) rotate(52) scale(.78)" fill="url(#sheenB3)" stroke="#42201A" stroke-opacity=".38" stroke-width=".5"/>
+            <use href="#creaseBroad3" transform="translate(80,76) rotate(52) scale(.78)" stroke="#42201A" stroke-opacity=".4" stroke-width=".4"/>
+            <use href="#petalBroad3" transform="translate(80,76) rotate(112) scale(.86)" fill="url(#sheenB3)" stroke="#42201A" stroke-opacity=".38" stroke-width=".5"/>
+            <use href="#creaseBroad3" transform="translate(80,76) rotate(112) scale(.86)" stroke="#42201A" stroke-opacity=".38" stroke-width=".4"/>
+            <use href="#petalBroad3" transform="translate(80,76) rotate(178) scale(.8)" fill="url(#sheenB3)" stroke="#42201A" stroke-opacity=".38" stroke-width=".5"/>
+            <use href="#creaseBroad3" transform="translate(80,76) rotate(178) scale(.8)" stroke="#42201A" stroke-opacity=".4" stroke-width=".4"/>
+            <use href="#petalBroad3" transform="translate(80,76) rotate(220) scale(.9)" fill="url(#sheenA3)" stroke="#42201A" stroke-opacity=".38" stroke-width=".5"/>
+            <use href="#creaseBroad3" transform="translate(80,76) rotate(220) scale(.9)" stroke="#42201A" stroke-opacity=".4" stroke-width=".4"/>
+            <use href="#petalBroad3" transform="translate(80,76) rotate(284) scale(.82)" fill="url(#sheenB3)" stroke="#42201A" stroke-opacity=".38" stroke-width=".5"/>
+            <use href="#creaseBroad3" transform="translate(80,76) rotate(284) scale(.82)" stroke="#42201A" stroke-opacity=".4" stroke-width=".4"/>
+          </g>
+          <g>
+            <use href="#petalSmall3" transform="translate(80,76) rotate(10) scale(.85)" fill="url(#sheenA3)" stroke="#42201A" stroke-opacity=".35" stroke-width=".4"/>
+            <use href="#creaseSmall3" transform="translate(80,76) rotate(10) scale(.85)" stroke="#42201A" stroke-opacity=".4" stroke-width=".35"/>
+            <use href="#petalSmall3" transform="translate(80,76) rotate(78) scale(.65)" fill="url(#sheenA3)" stroke="#42201A" stroke-opacity=".35" stroke-width=".4"/>
+            <use href="#creaseSmall3" transform="translate(80,76) rotate(78) scale(.65)" stroke="#42201A" stroke-opacity=".4" stroke-width=".35"/>
+            <use href="#petalSmall3" transform="translate(80,76) rotate(150) scale(.87)" fill="url(#sheenA3)" stroke="#42201A" stroke-opacity=".35" stroke-width=".4"/>
+            <use href="#creaseSmall3" transform="translate(80,76) rotate(150) scale(.87)" stroke="#42201A" stroke-opacity=".4" stroke-width=".35"/>
+            <use href="#petalSmall3" transform="translate(80,76) rotate(220) scale(.67)" fill="url(#sheenA3)" stroke="#42201A" stroke-opacity=".35" stroke-width=".4"/>
+            <use href="#creaseSmall3" transform="translate(80,76) rotate(220) scale(.67)" stroke="#42201A" stroke-opacity=".4" stroke-width=".35"/>
+            <use href="#petalSmall3" transform="translate(80,76) rotate(303) scale(.77)" fill="url(#sheenA3)" stroke="#42201A" stroke-opacity=".35" stroke-width=".4"/>
+            <use href="#creaseSmall3" transform="translate(80,76) rotate(303) scale(.77)" stroke="#42201A" stroke-opacity=".4" stroke-width=".35"/>
+            <use href="#petalSmall3" transform="translate(80,75) rotate(50) scale(.52)" fill="url(#sheenB3)" stroke="#42201A" stroke-opacity=".3" stroke-width=".3"/>
+            <use href="#petalSmall3" transform="translate(80,75) rotate(190) scale(.5)" fill="url(#sheenB3)" stroke="#42201A" stroke-opacity=".3" stroke-width=".3"/>
+            <use href="#petalSmall3" transform="translate(80,76) rotate(40) scale(.28)" fill="url(#sheenB3)" stroke="#42201A" stroke-opacity=".3" stroke-width=".25"/>
+            <use href="#petalSmall3" transform="translate(80,76) rotate(160) scale(.3)" fill="url(#sheenB3)" stroke="#42201A" stroke-opacity=".3" stroke-width=".25"/>
+            <use href="#petalSmall3" transform="translate(80,76) rotate(280) scale(.26)" fill="url(#sheenB3)" stroke="#42201A" stroke-opacity=".3" stroke-width=".25"/>
+          </g>
+        </g>
+        <g fill="none" stroke="#3D2116">
+          <path d="M80,132 C68,150 92,166 78,186 C70,197 84,204 76,216" stroke-width="1.4"/>
+          <path d="M74,148 L70,145.5 L75,150.5 Z" stroke-width=".8"/>
+          <path d="M85,174 L89.5,171.3 L84,178 Z" stroke-width=".8"/>
+        </g>
+        <g fill="url(#leafSheen3)" stroke="#2A1810" stroke-width=".28" stroke-linecap="round">
+          <g transform="translate(77,148) rotate(178)">
+            <path d="M0,0 L9,0" stroke="#3D2116" stroke-width="1.1" fill="none"/>
+            <use href="#leafletShape3" transform="translate(9,0) rotate(-8) scale(.78)"/>
+            <use href="#leafletVein3" transform="translate(9,0) rotate(-8) scale(.78)" stroke="#2A1810" stroke-width=".4" opacity=".5"/>
+            <use href="#leafletShape3" transform="translate(5,0) rotate(-52) scale(.6)"/>
+            <use href="#leafletVein3" transform="translate(5,0) rotate(-52) scale(.6)" stroke="#2A1810" stroke-width=".4" opacity=".5"/>
+            <use href="#leafletShape3" transform="translate(5,0) rotate(48) scale(.6)"/>
+            <use href="#leafletVein3" transform="translate(5,0) rotate(48) scale(.6)" stroke="#2A1810" stroke-width=".4" opacity=".5"/>
+          </g>
+          <g transform="translate(80,159) rotate(2)">
+            <path d="M0,0 L8,0" stroke="#3D2116" stroke-width="1" fill="none"/>
+            <use href="#leafletShape3" transform="translate(8,0) rotate(-6) scale(.68)"/>
+            <use href="#leafletVein3" transform="translate(8,0) rotate(-6) scale(.68)" stroke="#2A1810" stroke-width=".4" opacity=".5"/>
+            <use href="#leafletShape3" transform="translate(4,0) rotate(-50) scale(.52)"/>
+            <use href="#leafletVein3" transform="translate(4,0) rotate(-50) scale(.52)" stroke="#2A1810" stroke-width=".4" opacity=".5"/>
+            <use href="#leafletShape3" transform="translate(4,0) rotate(50) scale(.52)"/>
+            <use href="#leafletVein3" transform="translate(4,0) rotate(50) scale(.52)" stroke="#2A1810" stroke-width=".4" opacity=".5"/>
+          </g>
+        </g>
+      </svg>
   </div>
-</header>
+  <div class="home-inner">
+    <h1 class="home-brand">Un Souffle Doré</h1>
+    <p class="home-tagline">La maison des aidantes</p>
 
-<main data-screen-label="Le Cercle Doré">
+    <blockquote class="home-manifesto">
+      <p>Je ne dirais pas que c'est quelque chose qu'on subit, ni quelque chose qu'on choisit.</p>
+      <p>Dans notre société, on appelle ça l'aidance. Être aidante.</p>
+      <p>Si on la regarde de front, elle est quasi insurmontable. Si on se décale, on peut apercevoir ce qu'elle nous apporte.</p>
+    </blockquote>
 
-<section class="c-hero">
-  <div class="wrap">
-    <div class="c-hero-inner">
-      <div>
-        <div class="meta">
-          <span class="gold-rule"></span>
-          <span class="eyebrow">La communauté payante</span>
-        </div>
-        <h1>Le Cercle Doré.<br><em>Ton refuge habité.</em></h1>
-        <p class="lede">
-          Un espace privé, doux, structurant. Pour les aidantes qui veulent
-          des outils, des réponses, et — surtout — d'autres femmes qui
-          vivent exactement la même chose qu'elles.
-        </p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#tarifs">
-            Rejoindre la liste d'attente
-            <span class="arrow"></span>
-          </a>
-          <a class="btn btn-ghost" href="#contenu">Voir ce qu'on y trouve</a>
-        </div>
-      </div>
-      <div class="circle-art" aria-hidden="true">
-        <div class="ring r3"></div>
-        <div class="ring r2"></div>
-        <div class="ring"></div>
-        <div class="label">
-          « Chacune apporte<br>une lumière. »
-          <small>Devise du Cercle</small>
-        </div>
-      </div>
-    </div>
+    <a class="home-cta" href="lettre/">Les Tribulations Dorées</a>
+
+    <p class="home-signature">Respire.</p>
   </div>
-</section>
-
-<section class="inside" id="contenu" data-screen-label="Ce qu'on y trouve">
-  <div class="wrap">
-    <div class="inside-head">
-      <div>
-        <div class="meta" style="display:flex;align-items:center;gap:14px;margin-bottom:24px">
-          <span class="gold-rule"></span>
-          <span class="eyebrow">Ce qu'on y trouve</span>
-        </div>
-        <h2 style="">Tout ce qu'on a cherché<br>— et qu'on n'a <em>jamais trouvé&nbsp;</em><span style="font-size: clamp(40px, 5vw, 72px); letter-spacing: -0.012em;">ailleurs</span><span style="font-size: clamp(40px, 5vw, 72px); letter-spacing: -0.012em;">.</span><br></h2>
-      </div>
-      <div>
-        <p>
-          Une bibliothèque vivante, une IA pensée pour toi, des rituels
-          de groupe — et un fil de soutien tenu par d'autres femmes qui
-          savent. Tu n'arrives jamais devant une page vide.
-        </p>
-      </div>
-    </div>
-
-    <div class="inside-grid">
-      <article class="feature big">
-        <div class="num">01 — L'outil signature</div>
-        <h3>IA Aidante, ta confidente <em>experte</em>.</h3>
-        <p>Une intelligence formée sur les démarches, les droits, les méthodes — et sur le langage des aidantes. Pose ta question à 23h, reçois une réponse pas-à-pas, sans jargon, validée par notre comité.</p>
-      </article>
-
-      <article class="feature">
-        <div class="num">02 — La bibliothèque</div>
-        <h3>Les 7 méthodes R.E.S.P.I.R.E, en versions guidées.</h3>
-        <p>Trames, modèles, scripts — mis à jour chaque trimestre.</p>
-      </article>
-
-      <article class="feature">
-        <div class="num">03 — Le rituel mensuel</div>
-        <h3>Cercles de parole en visio.</h3>
-        <p>Un mardi soir par mois. 90 minutes. Animé. Replays disponibles.</p>
-      </article>
-
-      <article class="feature accent" style="background-color: rgb(234, 209, 209)">
-        <div class="num">04 — Le fil de soutien</div>
-        <h3>Un canal privé, tenu 7j/7.</h3>
-        <p>Pas de réseaux sociaux. Pas de jugement. Juste des aidantes — et l'équipe.</p>
-      </article>
-
-      <article class="feature">
-        <div class="num">05 — Annuaire bienveillant</div>
-        <h3>Des pros filtrés, des adresses sûres.</h3>
-        <p>Avocats, psychologues, auxiliaires, assistantes sociales — par région.</p>
-      </article>
-
-      <article class="feature">
-        <div class="num">06 — Ateliers méthode</div>
-        <h3>Un workshop par étape.</h3>
-        <p>Petit groupe, en visio. On avance ensemble — pas seule devant un PDF.</p>
-      </article>
-
-      <article class="feature">
-        <div class="num">07 — Veille &amp; droits</div>
-        <h3>L'essentiel, trié pour toi.</h3>
-        <p>Évolutions législatives, congés, dispositifs entreprise. Une note par mois.</p>
-      </article>
-
-      <article class="feature">
-        <div class="num">08 — Tribunes invitées</div>
-        <h3>Des voix qui <em>nourrissent.</em></h3>
-        <p>Médecins, autrices, chercheuses, anciennes aidantes — invitées chaque mois.</p>
-      </article>
-
-      <article class="feature">
-        <div class="num">09 — Évènements IRL</div>
-        <h3>Deux rendez-vous par an, en présentiel.</h3>
-        <p>Paris, Lyon, Bordeaux, Nantes. Des soirées chaleureuse, en petit comité.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="week" data-screen-label="Une semaine au Cercle">
-  <div class="wrap">
-    <div class="week-head">
-      <div>
-        <div class="meta" style="display:flex;align-items:center;gap:14px;margin-bottom:24px">
-          <span class="gold-rule"></span>
-          <span class="eyebrow">Une semaine au Cercle</span>
-        </div>
-        <h2>À quoi ça ressemble,<br><em>une semaine ici.</em></h2>
-      </div>
-    </div>
-
-    <div class="week-table">
-      <div class="week-row head">
-        <div>Jour</div>
-        <div>Rendez-vous</div>
-        <div>Ce qu'on y fait</div>
-        <div>Format</div>
-      </div>
-      <div class="week-row">
-        <div class="week-day">Lundi</div>
-        <div class="week-title">La lettre du lundi</div>
-        <div class="week-desc">Une lecture courte, signée par une autrice du Cercle. Pour ouvrir la semaine en douceur.</div>
-        <div class="week-format">Lettre · 4 min</div>
-      </div>
-      <div class="week-row">
-        <div class="week-day">Mardi</div>
-        <div class="week-title">Cercle de parole</div>
-        <div class="week-desc">20h30, visio fermée. Un thème, une animation, un tour de table. Replay sous 48h.</div>
-        <div class="week-format">Visio · 90 min</div>
-      </div>
-      <div class="week-row">
-        <div class="week-day">Mercredi</div>
-        <div class="week-title">Atelier méthode</div>
-        <div class="week-desc">Une étape R.E.S.P.I.R.E par mois, en petit groupe. Tu repars avec ton outil rempli.</div>
-        <div class="week-format">Visio · 60 min</div>
-      </div>
-      <div class="week-row">
-        <div class="week-day">Jeudi</div>
-        <div class="week-title">Permanence administrative</div>
-        <div class="week-desc">Une assistante sociale du Cercle répond à tes questions, en direct ou en différé.</div>
-        <div class="week-format">Chat · 14h–18h</div>
-      </div>
-      <div class="week-row">
-        <div class="week-day">Vendredi</div>
-        <div class="week-title">La note du vendredi</div>
-        <div class="week-desc">Trois choses à savoir pour le week-end — droits, ressources, et une bonne nouvelle.</div>
-        <div class="week-format">Note · 3 min</div>
-      </div>
-      <div class="week-row">
-        <div class="week-day">7j / 7</div>
-        <div class="week-title">Le fil de soutien</div>
-        <div class="week-desc">Le canal privé reste ouvert, modéré avec douceur. Réponses dans la journée.</div>
-        <div class="week-format">Chat · permanent</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="pricing" id="tarifs" data-screen-label="Tarifs">
-  <div class="wrap">
-    <div class="pricing-head">
-      <div class="meta">
-        <span class="gold-rule"></span>
-        <span class="eyebrow">Adhésion</span>
-      </div>
-      <h2>Deux façons<br>de <em>rejoindre le Cercle.</em></h2>
-      <p>Mensuel sans engagement, ou annuel avec deux mois offerts. Premier mois offert pour les 100 premières adhérentes.</p>
-    </div>
-
-    <div class="plans">
-      <article class="plan">
-        <div class="plan-name">Mensuel</div>
-        <h3>Pour essayer<br>à son rythme.</h3>
-        <div class="price"><div class="n">39</div><div class="cur">€</div></div>
-        <div class="per">/ mois — sans engagement</div>
-        <ul>
-          <li>Accès complet à la bibliothèque R.E.S.P.I.R.E</li>
-          <li>IA Aidante — réponses 24/7</li>
-          <li>Cercle de parole mensuel + replays</li>
-          <li>Fil de soutien 7j/7</li>
-          <li>Annuaire des professionnels filtrés</li>
-        </ul>
-        <a class="btn btn-soft" href="#">Rejoindre la liste d'attente <span class="arrow"></span></a>
-      </article>
-
-      <article class="plan feat">
-        <div class="plan-name">Annuel</div>
-        <h3>Pour s'installer<br><em>pour de bon.</em></h3>
-        <div class="price"><div class="n">390</div><div class="cur">€</div></div>
-        <div class="per">/ an — soit 32,50&nbsp;€ / mois · 2 mois offerts</div>
-        <ul>
-          <li>Tout ce qui est inclus dans la formule mensuelle</li>
-          <li>Accès prioritaire aux ateliers en petit groupe</li>
-          <li>Invitations aux quatre événements IRL annuels</li>
-          <li>Kit de bienvenue envoyé chez toi (papeterie, méthode)</li>
-          <li>Bilan personnalisé à 90 jours</li>
-        </ul>
-        <a class="btn btn-primary" href="#">Rejoindre — formule annuelle <span class="arrow"></span></a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="testimonies" data-screen-label="Témoignages">
-  <div class="wrap">
-    <div class="testimonies-head">
-      <div>
-        <div class="meta" style="display:flex;align-items:center;gap:14px;margin-bottom:24px">
-          <span class="gold-rule"></span>
-          <span class="eyebrow">Elles en parlent</span>
-        </div>
-        <h2>Elles l'ont rejoint <em>avant toi.</em></h2>
-      </div>
-    </div>
-
-    <div class="t-grid">
-      <article class="t-card">
-        <div class="mark">“</div>
-        <blockquote>Le Cercle, c'est l'endroit où, pour la première fois, on m'a parlé sans me dire de « prendre soin de moi ». On m'a juste tendu une méthode — et une chaise.</blockquote>
-        <div class="cite">
-          <div class="avatar"></div>
-          <div class="who">Hélène, 51 ans <small>Responsable RH — Lyon</small></div>
-        </div>
-      </article>
-
-      <article class="t-card">
-        <div class="mark">“</div>
-        <blockquote>L'IA Aidante m'a fait économiser des semaines d'errance administrative. C'est elle qui m'a expliqué, en deux paragraphes, ce que la mairie n'avait pas su me dire en quatre rendez-vous.</blockquote>
-        <div class="cite">
-          <div class="avatar"></div>
-          <div class="who">Naïma, 43 ans <small>Cheffe de projet — Paris</small></div>
-        </div>
-      </article>
-
-      <article class="t-card placeholder">
-        <div class="mark" style="opacity:0.4">“</div>
-        <div class="ph">[ Témoignage à<br>remplir ]</div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="faq" data-screen-label="FAQ">
-  <div class="wrap">
-    <div class="faq-grid">
-      <div>
-        <div class="meta" style="display:flex;align-items:center;gap:14px;margin-bottom:24px">
-          <span class="gold-rule"></span>
-          <span class="eyebrow">Questions</span>
-        </div>
-        <h2>Les questions<br>qu'on <em>nous pose le plus.</em></h2>
-      </div>
-      <div class="faq-list">
-        <details class="faq-item">
-          <summary>Est-ce que je peux résilier quand je veux&nbsp;?</summary>
-          <p>Oui. La formule mensuelle est sans engagement&nbsp;: tu peux la stopper en un clic depuis ton espace, à tout moment. La formule annuelle est remboursable pendant les 14 premiers jours.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Et si je n'ose pas parler en visio&nbsp;?</summary>
-          <p>Tu n'es jamais obligée de prendre la parole. Beaucoup de membres viennent en simple présence pendant des semaines, voire des mois. C'est doux, par design.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Suis-je « assez aidante » pour rejoindre&nbsp;?</summary>
-          <p>Si tu te poses la question, la réponse est probablement oui. Le Cercle accueille toutes celles qui veillent — quelle que soit la situation du proche, quel que soit le niveau de soin apporté.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Mon entreprise peut-elle prendre en charge l'adhésion&nbsp;?</summary>
-          <p>Oui. Nous proposons une formule entreprise (sur devis) pour les employeurs qui souhaitent soutenir leurs salariées aidantes. Écris-nous, on t'envoie le pitch à présenter en interne.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Le Cercle, c'est confidentiel&nbsp;?</summary>
-          <p>Strictement. Les échanges sont privés, modérés, et ne quittent jamais le Cercle. La charte est claire, signée par chaque membre à l'entrée.</p>
-        </details>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="final" data-screen-label="Appel final">
-  <div class="wrap-narrow">
-    <h2>Tu n'as plus besoin<br>de tout porter <em>seule.</em></h2>
-    <a class="btn btn-primary" href="#tarifs">Rejoindre Le Cercle Doré <span class="arrow"></span></a>
-  </div>
-</section>
-
 </main>
 
-<footer class="footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <div class="brand" style="color:var(--cream);margin-bottom:20px">
-          <img class="ornament" src="assets/logo.png" alt="">
-          <span style="color:var(--cream)">Un Souffle Doré<small style="color:rgba(250,246,238,0.45)">Espace pour aidantes</small></span>
-        </div>
-        <p class="footer-tag">« Tu n'es plus seule. Et tu as une méthode. »</p>
-      </div>
-      <div>
-        <h4>Naviguer</h4>
-        <ul>
-          <li><a href="index.html">Accueil</a></li>
-          <li><a href="methode.html">La méthode R.E.S.P.I.R.E</a></li>
-          <li><a href="cercle.html">Le Cercle Doré</a></li>
-          <li><a href="blog.html">Le journal</a></li>
-          <li><a href="apropos.html">À propos</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Ressources</h4>
-        <ul>
-          <li><a href="blog.html">Comprendre mes droits</a></li>
-          <li><a href="blog.html">Organiser le quotidien</a></li>
-          <li><a href="blog.html">Prendre soin de moi</a></li>
-          <li><a href="blog.html">Outils &amp; ressources</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Rester en lien</h4>
-        <ul>
-          <li><a href="#">Les Tribulations Dorées</a></li>
-          <li><a href="#">Instagram</a></li>
-          <li><a href="#">LinkedIn</a></li>
-          <li><a href="mailto:bonjour@unsouffledore.fr">bonjour@unsouffledore.fr</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div>© 2026 Un Souffle Doré · Tous droits réservés</div>
-      <div>Mentions légales · CGU · Politique de confidentialité</div>
-    </div>
-  </div>
+<footer class="home-footer">
+  <p>© 2026 Un Souffle Doré, La maison des aidantes</p>
 </footer>
-
-
 
 </body></html>
